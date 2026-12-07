@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Casa fabricii de clipuri</title>
+<style>
+:root{--bg:#fbf7f0;--hartie:#fffdf9;--bej:#efe3cf;--bej2:#e4d3b8;--lemn:#a8693e;--lemn2:#7d4a28;--t:#3b2f25;--m:#8a7a68;--cald:#e8743b;--rece:#5c9bd1;--verde:#6fa860;--galben:#e0a92e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--t);font:14px/1.5 "Avenir Next",-apple-system,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--bej);background:var(--hartie);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+h1{font-size:15px;margin:0;font-weight:600}small,.m{color:var(--m)}
+nav{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap}
+.b{font:10px/1 inherit;font-family:inherit;padding:3px 7px;border:1px solid var(--bej2);background:var(--hartie);color:var(--m);border-radius:20px;cursor:pointer}
+.b:hover{color:var(--t);border-color:var(--lemn)}.b.on{background:var(--lemn);color:#fff;border-color:var(--lemn)}
+main{max-width:1180px;margin:auto;padding:18px}
+.ecran{display:none}.ecran.on{display:block;animation:apare .5s ease}
+@keyframes apare{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.intro{color:var(--m);margin:0 0 14px;font-size:13px}
+/* ---------- HOLUL */
+.hol{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:26px 18px;padding:20px 14px 30px;background:linear-gradient(#fbf7f0 0 78%,#e9dcc6 78% 100%);border-radius:14px;border:1px solid var(--bej)}
+.loc{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.lampa{width:46px;height:8px;border-radius:0 0 30px 30px;background:#cbb79a;position:relative}
+.lampa:after{content:"";position:absolute;left:50%;top:6px;width:120px;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse at top,var(--lum,rgba(255,200,120,.5)),transparent 70%);pointer-events:none}
+.toc{width:150px;height:230px;perspective:900px;position:relative;border:8px solid var(--lemn2);border-bottom:none;border-radius:6px 6px 0 0;background:#2a2019}
+.interior{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 30%,var(--cam,#fff1d8),#d9c3a0);display:flex;align-items:flex-end;justify-content:center}
+.interior .pers{width:118px;height:180px;margin-bottom:2px}
+.usa{position:absolute;inset:0;transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.3,1);background:linear-gradient(90deg,var(--lemn) 0 92%,var(--lemn2) 92%);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;padding:16px 12px;gap:10px;backface-visibility:hidden}
+.usa .panou{width:100%;flex:1;border:2px solid rgba(0,0,0,.18);border-radius:3px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.06)}
+.usa .clanta{position:absolute;right:16px;top:52%;width:10px;height:10px;border-radius:50%;background:#e6c06a;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.usa .placuta{background:#f4e6c8;color:var(--lemn2);font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:3px;text-align:center;line-height:1.2;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.loc:hover .usa,.deschis .usa{transform:rotateY(-108deg)}.deschis .balon{opacity:1;transform:translateX(-50%) scale(1)}
+.prag{width:170px;height:8px;background:var(--lemn2);border-radius:2px;margin-top:-8px}
+.eticheta{font-size:12px;text-align:center;line-height:1.3}.eticheta b{display:block;font-size:13px}
+.balon{position:absolute;top:8px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;transition:.35s .35s;background:#fff;border-radius:10px;padding:5px 8px;font-size:10.5px;line-height:1.25;width:132px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.2);z-index:2}
+.loc:hover .balon{opacity:1;transform:translateX(-50%) scale(1)}
+.dispozitie{display:flex;gap:4px;align-items:center;font-size:11px}
+.punct{width:9px;height:9px;border-radius:50%}
+.lacat{position:absolute;right:10px;top:46%;font-size:18px}
+/* personaje */
+.pers{position:relative}.pers img,.pers svg{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.pers.fericit{animation:topaie 1.4s ease-in-out infinite}.pers.normal{animation:leagan 3s ease-in-out infinite}.pers.trist img,.pers.trist svg{filter:saturate(.55) brightness(.95)}
+@keyframes topaie{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes leagan{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.nor{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:70px;height:26px;background:#9aa6b2;border-radius:20px;box-shadow:16px -8px 0 -2px #9aa6b2,-14px -4px 0 -4px #9aa6b2}
+.nor i{position:absolute;top:24px;width:2px;height:8px;background:var(--rece);border-radius:2px;animation:ploua .9s linear infinite}
+@keyframes ploua{from{transform:translateY(0);opacity:1}to{transform:translateY(40px);opacity:0}}
+.scantei i{position:absolute;font-style:normal;font-size:13px;animation:sclip 1.6s ease-in-out infinite}
+@keyframes sclip{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+/* ---------- PORTALUL */
+#portal{--x:50%;--y:50%;position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0;background:conic-gradient(from 0deg,#e8743b,#f6d49a,#fff6e6,#e8743b);clip-path:circle(0 at var(--x) var(--y));}
+#portal.go{animation:portal 1s ease-in-out forwards}
+@keyframes portal{0%{opacity:1;clip-path:circle(0 at var(--x) var(--y));filter:hue-rotate(0)}50%{opacity:1;clip-path:circle(150% at var(--x) var(--y));filter:hue-rotate(40deg)}100%{clip-path:circle(150% at var(--x) var(--y));opacity:0}}
+/* ---------- CASA */
+.bara-casa{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bara-casa .pers{width:70px;height:96px;flex:none}
+.zice{background:var(--hartie);border:1px solid var(--bej);border-radius:14px;padding:8px 12px;font-size:13px;position:relative;max-width:640px}
+.zice:before{content:"";position:absolute;left:-7px;top:18px;border:7px solid transparent;border-right-color:var(--bej);border-left:0}
+.plan{display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-rows:auto auto auto;gap:14px;background:var(--bej);padding:16px;border-radius:16px;position:relative}
+.cam{background:var(--hartie);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s;border:2px solid transparent}
+.cam:hover{transform:translateY(-2px);border-color:var(--lemn)}
+.cam .nume{font-size:12px;font-weight:600}.cam .sub{font-size:10.5px;color:var(--m);text-align:center}
+.usita{width:54px;height:82px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,var(--lemn) 0 90%,var(--lemn2) 90%);position:relative;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+.usita:after{content:"";position:absolute;right:7px;top:45%;width:6px;height:6px;border-radius:50%;background:#e6c06a}
+.ger{position:absolute;inset:0;border-radius:4px 4px 0 0;background:linear-gradient(160deg,#eaf4fc,#9cc6ea 70%,#7fb0dc);opacity:var(--ger,0)}.ger:after{content:'❄';position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:18px;color:#fff}.turturi{position:absolute;left:0;right:0;top:-1px;height:10px;background:repeating-linear-gradient(90deg,#cfe6f7 0 5px,transparent 5px 9px);clip-path:polygon(0 0,100% 0,100% 30%,95% 100%,90% 30%,82% 90%,75% 30%,66% 100%,58% 30%,50% 80%,42% 30%,33% 100%,25% 30%,17% 85%,10% 30%,4% 100%,0 30%)}
+.termo{display:flex;align-items:center;gap:6px}
+.termo .tub{width:8px;height:44px;background:#eee;border-radius:6px;position:relative;overflow:hidden;border:1px solid #ddd}
+.termo .tub i{position:absolute;bottom:0;left:0;right:0;border-radius:6px}
+.termo b{font-size:17px}
+.inima{grid-column:2;grid-row:2;min-height:230px;justify-content:center;background:radial-gradient(circle at 50% 60%,var(--foc,#ffd29a),var(--hartie) 75%)}
+.inima .soba{font-size:42px;filter:drop-shadow(0 0 var(--str,10px) rgba(232,116,59,.8))}
+.film{position:absolute;font-size:15px;animation:urca var(--d,3s) linear infinite;opacity:0}
+@keyframes urca{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.c-idei{grid-column:2;grid-row:1}.c-ploaie{grid-column:1;grid-row:2}.c-postare{grid-column:3;grid-row:2}.c-public{grid-column:2;grid-row:3}
+.c-extra{grid-column:1;grid-row:1;background:transparent;cursor:default;align-items:flex-start;justify-content:flex-start;font-size:11px;color:var(--m)}.c-extra:hover{transform:none;border-color:transparent}
+.c-extra2{grid-column:3;grid-row:1}
+.c-cont{grid-column:1 / span 3;grid-row:4;cursor:default;align-items:stretch}.c-cont:hover{transform:none;border-color:transparent}
+.val{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,170,90,var(--a,0)),transparent 70%)}
+/* ---------- CAMERA */
+.perete{background:linear-gradient(#f7efe2 0 82%,#d9c3a0 82%);border-radius:16px;padding:18px;border:1px solid var(--bej);position:relative;overflow:hidden}
+.perete h2{margin:0 0 2px;font-size:18px}
+.rama{background:#fff;border:7px solid #c9a77c;border-radius:4px;padding:10px;box-shadow:0 4px 10px rgba(80,50,20,.18);margin:10px 0}
+.rame{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.bilet{background:#fff8d9;border-radius:3px;padding:10px 12px;box-shadow:0 3px 8px rgba(0,0,0,.12);transform:rotate(-.6deg);font-size:13px}
+.bilet.bun{background:#e7f3dc}.bilet h3{margin:0 0 4px;font-size:13px}
+.grafic svg{width:100%;height:auto}
+.mic{font-size:11px;color:var(--m)}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--bej)}th{color:var(--m);font-weight:500}
+.ceas{display:flex;gap:14px;flex-wrap:wrap}
+.cadran{width:132px;text-align:center}.cadran svg{width:132px;height:132px}
+.raft{display:flex;align-items:flex-end;gap:8px;height:160px;border-bottom:8px solid var(--lemn2);padding:0 6px}
+.carte{width:36px;border-radius:3px 3px 0 0;position:relative;display:flex;align-items:flex-end;justify-content:center;color:#fff;font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 0;font-weight:600}
+/* ---------- LISTE */
+.card{background:var(--hartie);border:1px solid var(--bej);border-left:4px solid var(--cald);border-radius:8px;padding:9px 12px;margin:7px 0}
+.card.g{border-left-color:var(--galben)}.card.v{border-left-color:var(--verde)}.card h3{margin:0 0 3px;font-size:13.5px}.card p{margin:2px 0}
+.tag{font-size:10px;padding:1px 6px;border-radius:10px;background:var(--bej);color:var(--lemn2)}
+.bara{height:6px;background:var(--bej);border-radius:4px;overflow:hidden;margin-top:4px}.bara i{display:block;height:100%}
+.ora{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;background:var(--hartie);border:1px solid var(--bej);border-radius:10px;padding:12px}.ora b{color:var(--lemn);font-variant-numeric:tabular-nums}
+footer{color:var(--m);font-size:11px;padding:20px;text-align:center}
+@media(max-width:700px){.plan{grid-template-columns:1fr 1fr}.inima{grid-column:1 / span 2;grid-row:auto}.c-idei,.c-ploaie,.c-postare,.c-public,.c-extra2{grid-column:auto;grid-row:auto}.c-extra{display:none}.c-cont{grid-column:1 / span 2;grid-row:auto}}
+</style></head><body>
+<header><h1>🏠 Casa fabricii de clipuri</h1><small id="gen"></small>
+<nav id="nav"><button class="b on" data-e="hol">Holul</button><button class="b" data-e="scurgeri">Scurgeri</button><button class="b" data-e="prabusiri">Prăbușiri</button><button class="b" data-e="ziua">Ziua</button><button class="b" data-e="cum">Cum citești</button></nav></header>
+<div id="portal"></div>
+<main>
+<section class="ecran on" id="hol"><p class="intro">Fiecare canal are ușa lui. Treci cu mouse-ul peste o ușă și te primește personajul: vesel dacă ultima zi a mers bine, plouat dacă nu. Apasă pe ușă și intri la el acasă.</p><div class="hol" id="usi"></div></section>
+<section class="ecran" id="casa"></section>
+<section class="ecran" id="camera"></section>
+<section class="ecran" id="scurgeri"><p class="intro">Locurile pe unde se pierde căldura (munca) fără să ajungă la public. Ordonate după cât costă.</p><div id="ls"></div></section>
+<section class="ecran" id="prabusiri"><p class="intro">Ce poate dărâma toată casa: probabilitate × pagubă.</p><div id="lp"></div></section>
+<section class="ecran" id="ziua"><p class="intro">Când se aprinde fiecare sobă, ora Germaniei. Totul rulează pe Mac: dacă Mac-ul doarme, casa se răcește.</p><div class="ora" id="lz"></div></section>
+<section class="ecran" id="cum"><div id="lc"></div></section>
+</main>
+<footer>Generată din fișierele fabricii · fără parole, chei sau date private · Elvis pentru Viorel</footer>
+<script>
+const D={"generat": "07.12.2026 14:59", "scor_data": "2026-12-07 09:19", "case": [{"id": "povestitor", "titlu": "Zodii + Mituri", "personaj": "orfeu", "cine": "Orfeu", "conturi": [{"id": "tt:binecaestiaici", "nume": "TikTok @binecaestiaici", "ore": ["09:30", "14:30", "18:30"], "med": 975, "urm": 215, "urm_data": "2026-11-29", "stat": "2026-12-07"}, {"id": "ig:mituri-povestite", "nume": "Instagram @mituri.povestite „Bine că ești aici | Mituri”", "ore": ["09:30", "14:30", "18:30"], "med": 2451, "urm": 108, "urm_data": "2026-11-29", "stat": "2026-11-30"}, {"id": "fb:invat-si-povestesc", "nume": "Facebook pagina Învăț și povestesc", "ore": ["09:30", "14:30", "18:30"], "med": 208, "urm": null, "urm_data": null, "stat": "2026-11-29"}], "pe_zi": 3, "tinta_zi": 9.0, "ultima": "07.12 14:30", "ore_de_la": 0.5, "ult24": 5, "ult3": 3, "viitor": 4, "zile_rez": 0.4, "neconf": 13, "prod7": 15, "grafic": [{"z": "24.11", "p": 0, "n": 0}, {"z": "25.11", "p": 0, "n": 0}, {"z": "26.11", "p": 0, "n": 0}, {"z": "27.11", "p": 0, "n": 0}, {"z": "28.11", "p": 5, "n": 0}, {"z": "29.11", "p": 3, "n": 0}, {"z": "30.11", "p": 5, "n": 0}, {"z": "01.12", "p": 3, "n": 0}, {"z": "02.12", "p": 0, "n": 0}, {"z": "03.12", "p": 2, "n": 0}, {"z": "04.12", "p": 0, "n": 0}, {"z": "05.12", "p": 2, "n": 3}, {"z": "06.12", "p": 1, "n": 6}, {"z": "07.12", "p": 5, "n": 4}], "prod": [{"z": "24.11", "p": 0}, {"z": "25.11", "p": 0}, {"z": "26.11", "p": 0}, {"z": "27.11", "p": 1}, {"z": "28.11", "p": 11}, {"z": "29.11", "p": 1}, {"z": "30.11", "p": 15}, {"z": "01.12", "p": 3}, {"z": "02.12", "p": 3}, {"z": "03.12", "p": 0}, {"z": "04.12", "p": 0}, {"z": "05.12", "p": 0}, {"z": "06.12", "p": 9}, {"z": "07.12", "p": 0}], "serii": [{"id": "mituri", "nume": "Mituri grecești povestite", "status": "normal", "scor": 0.93, "folosit": 24}, {"id": "zodii", "nume": "Zodiile care vorbesc între ele", "status": "normal", "scor": 1.04, "folosit": 19}], "scor": 1.05, "zile_stat": 0, "T": {"generare": 23, "postare": 11, "idei": 85, "public": 100, "ploaie": 100}, "stare": 66}, {"id": "steroizi", "titlu": "Moșul pe Steroizi", "personaj": "turbo", "cine": "Nea Turbo", "conturi": [{"id": "yt:neaturbo", "nume": "YouTube Moșul pe Steroizi", "ore": ["13:00"], "med": 170, "urm": 108, "urm_data": "2026-12-07", "stat": "2026-11-30"}, {"id": "tt:mosulpesteroizi", "nume": "TikTok @mosulpesteroizi", "ore": ["14:00"], "med": 937, "urm": 190, "urm_data": "2026-11-29", "stat": "2026-11-30"}, {"id": "ig:mosulpesteroizi", "nume": "Instagram @mosulpesteroizi", "ore": ["14:30"], "med": 1205, "urm": 55, "urm_data": "2026-11-29", "stat": "2026-11-28"}, {"id": "fb:mosul-pe-steroizi", "nume": "Facebook pagina Moșul pe Steroizi", "ore": ["15:00"], "med": 215, "urm": null, "urm_data": null, "stat": "2026-11-30"}], "pe_zi": 1, "tinta_zi": 3.43, "ultima": "07.12 14:30", "ore_de_la": 0.5, "ult24": 6, "ult3": 7, "viitor": 0, "zile_rez": 0.0, "neconf": 13, "prod7": 12, "grafic": [{"z": "24.11", "p": 0, "n": 0}, {"z": "25.11", "p": 0, "n": 0}, {"z": "26.11", "p": 0, "n": 0}, {"z": "27.11", "p": 0, "n": 0}, {"z": "28.11", "p": 4, "n": 0}, {"z": "29.11", "p": 6, "n": 0}, {"z": "30.11", "p": 4, "n": 0}, {"z": "01.12", "p": 3, "n": 0}, {"z": "02.12", "p": 0, "n": 0}, {"z": "03.12", "p": 3, "n": 0}, {"z": "04.12", "p": 0, "n": 0}, {"z": "05.12", "p": 2, "n": 5}, {"z": "06.12", "p": 5, "n": 7}, {"z": "07.12", "p": 2, "n": 1}], "prod": [{"z": "24.11", "p": 0}, {"z": "25.11", "p": 0}, {"z": "26.11", "p": 0}, {"z": "27.11", "p": 1}, {"z": "28.11", "p": 7}, {"z": "29.11", "p": 2}, {"z": "30.11", "p": 20}, {"z": "01.12", "p": 0}, {"z": "02.12", "p": 8}, {"z": "03.12", "p": 0}, {"z": "04.12", "p": 0}, {"z": "05.12", "p": 0}, {"z": "06.12", "p": 4}, {"z": "07.12", "p": 0}], "serii": [{"id": "bac-mate", "nume": "Bac la mate cu Turbo, Tanța și Mucea", "status": "normal", "scor": 1.05, "folosit": 4}, {"id": "documentar-turbo", "nume": "Episod lung orizontal cu Turbo", "status": "nou", "scor": 0.24, "folosit": 0}, {"id": "animale", "nume": "Micro-drame cu animale care joacă viața oamenilor", "status": "nou", "scor": 0.84, "folosit": 2}, {"id": "istorie-turbo", "nume": "Istorie cu Turbo: Tanța pune o întrebare", "status": "nou", "scor": null, "folosit": 0}, {"id": "barfa-saptamanii", "nume": "Scandalul sau bârfa săptămânii cu Turbo și Tanța", "status": "nou", "scor": null, "folosit": 0}, {"id": "cum-a-aparut", "nume": "Turbo și Tanța, educativ de weekend: „cum a apărut X”", "status": "nou", "scor": null, "folosit": 0}, {"id": "turbo-tanta", "nume": "(vechi) Turbo și Tanța — păstrată doar ca să recunoască clipurile vechi din coadă", "status": "prioritar", "scor": 2.19, "folosit": 36}], "scor": 1.4, "zile_stat": 7, "T": {"generare": 22, "postare": 68, "idei": 88, "public": 53, "ploaie": 2}, "stare": 100}, {"id": "gkd", "titlu": "General Knowledge Daily", "personaj": "bufnita", "cine": "Profesorul Bufniță", "conturi": [{"id": "yt:gkd", "nume": "YouTube General Knowledge Daily", "ore": ["06:00", "13:00", "18:00"], "med": 1074, "urm": 38, "urm_data": "2026-12-07", "stat": "2026-11-30"}], "pe_zi": 3, "tinta_zi": 3.0, "ultima": "07.12 13:00", "ore_de_la": 2.0, "ult24": 2, "ult3": 1, "viitor": 1, "zile_rez": 0.3, "neconf": 3, "prod7": 7, "grafic": [{"z": "24.11", "p": 0, "n": 0}, {"z": "25.11", "p": 0, "n": 0}, {"z": "26.11", "p": 0, "n": 0}, {"z": "27.11", "p": 0, "n": 0}, {"z": "28.11", "p": 2, "n": 0}, {"z": "29.11", "p": 2, "n": 0}, {"z": "30.11", "p": 2, "n": 0}, {"z": "01.12", "p": 2, "n": 0}, {"z": "02.12", "p": 2, "n": 0}, {"z": "03.12", "p": 0, "n": 0}, {"z": "04.12", "p": 0, "n": 0}, {"z": "05.12", "p": 0, "n": 1}, {"z": "06.12", "p": 1, "n": 2}, {"z": "07.12", "p": 2, "n": 0}], "prod": [{"z": "24.11", "p": 0}, {"z": "25.11", "p": 0}, {"z": "26.11", "p": 0}, {"z": "27.11", "p": 6}, {"z": "28.11", "p": 0}, {"z": "29.11", "p": 4}, {"z": "30.11", "p": 0}, {"z": "01.12", "p": 2}, {"z": "02.12", "p": 1}, {"z": "03.12", "p": 0}, {"z": "04.12", "p": 0}, {"z": "05.12", "p": 2}, {"z": "06.12", "p": 2}, {"z": "07.12", "p": 0}], "serii": [{"id": "x-vs-y", "nume": "X vs Y cu omuleți", "status": "rar", "scor": 0.76, "folosit": 12}, {"id": "harti", "nume": "Hărți 3D / Why is X so big / Things you didn't know", "status": "normal", "scor": 1.23, "folosit": 4}, {"id": "evolutie", "nume": "Evolution of…", "status": "rar", "scor": 0.76, "folosit": 1}], "scor": 0.95, "zile_stat": 7, "T": {"generare": 24, "postare": 11, "idei": 91, "public": 90, "ploaie": 2}, "stare": 69}, {"id": "muzica", "titlu": "Vyember", "personaj": "cantareata", "cine": "Vyember", "pauza": true, "conturi": [{"id": "yt:vyember", "nume": "YouTube Vyember", "ore": ["12:00", "15:30", "19:00"], "med": 35, "urm": 5, "urm_data": "2026-12-07", "stat": "2026-11-30"}], "pe_zi": 3, "tinta_zi": 3.0, "ultima": "30.11 12:00", "ore_de_la": 171.0, "ult24": 0, "ult3": 0, "viitor": 0, "zile_rez": 0.0, "neconf": 0, "prod7": 0, "grafic": [{"z": "24.11", "p": 0, "n": 0}, {"z": "25.11", "p": 0, "n": 0}, {"z": "26.11", "p": 0, "n": 0}, {"z": "27.11", "p": 0, "n": 0}, {"z": "28.11", "p": 2, "n": 0}, {"z": "29.11", "p": 2, "n": 0}, {"z": "30.11", "p": 2, "n": 0}, {"z": "01.12", "p": 0, "n": 0}, {"z": "02.12", "p": 0, "n": 0}, {"z": "03.12", "p": 0, "n": 0}, {"z": "04.12", "p": 0, "n": 0}, {"z": "05.12", "p": 0, "n": 0}, {"z": "06.12", "p": 0, "n": 0}, {"z": "07.12", "p": 0, "n": 0}], "prod": [{"z": "24.11", "p": 0}, {"z": "25.11", "p": 0}, {"z": "26.11", "p": 0}, {"z": "27.11", "p": 0}, {"z": "28.11", "p": 4}, {"z": "29.11", "p": 2}, {"z": "30.11", "p": 0}, {"z": "01.12", "p": 0}, {"z": "02.12", "p": 0}, {"z": "03.12", "p": 0}, {"z": "04.12", "p": 0}, {"z": "05.12", "p": 0}, {"z": "06.12", "p": 0}, {"z": "07.12", "p": 0}], "serii": [{"id": "muzica-balade", "nume": "Vyember: balade de dor și viață", "status": "rar", "scor": 0.74, "folosit": 2}, {"id": "muzica-ritm", "nume": "Vyember: piese cu ritm", "status": "normal", "scor": 1.14, "folosit": 4}], "scor": 0.94, "zile_stat": 7, "T": {"generare": 0, "postare": 0, "idei": 88, "public": 3, "ploaie": 2}, "stare": 29}, {"id": "istorie", "titlu": "Moșul Povestitor", "personaj": "bunic", "cine": "Moșul Povestitor", "conturi": [{"id": "yt:mosul-povestitor", "nume": "YouTube Moșul Povestitor", "ore": ["17:00"], "med": 270, "urm": 448, "urm_data": "2026-12-07", "stat": "2026-11-30"}], "pe_zi": 1, "tinta_zi": 1.0, "ultima": "06.12 19:00", "ore_de_la": 20.0, "ult24": 2, "ult3": 2, "viitor": 1, "zile_rez": 1.0, "neconf": 3, "prod7": 6, "grafic": [{"z": "24.11", "p": 0, "n": 0}, {"z": "25.11", "p": 0, "n": 0}, {"z": "26.11", "p": 0, "n": 0}, {"z": "27.11", "p": 0, "n": 0}, {"z": "28.11", "p": 2, "n": 0}, {"z": "29.11", "p": 1, "n": 0}, {"z": "30.11", "p": 2, "n": 0}, {"z": "01.12", "p": 1, "n": 0}, {"z": "02.12", "p": 0, "n": 0}, {"z": "03.12", "p": 0, "n": 0}, {"z": "04.12", "p": 0, "n": 0}, {"z": "05.12", "p": 0, "n": 1}, {"z": "06.12", "p": 2, "n": 2}, {"z": "07.12", "p": 0, "n": 0}], "prod": [{"z": "24.11", "p": 0}, {"z": "25.11", "p": 0}, {"z": "26.11", "p": 0}, {"z": "27.11", "p": 1}, {"z": "28.11", "p": 3}, {"z": "29.11", "p": 1}, {"z": "30.11", "p": 1}, {"z": "01.12", "p": 1}, {"z": "02.12", "p": 2}, {"z": "03.12", "p": 0}, {"z": "04.12", "p": 0}, {"z": "05.12", "p": 0}, {"z": "06.12", "p": 3}, {"z": "07.12", "p": 0}], "serii": [{"id": "istorie", "nume": "Povești istorice cu poze reale", "status": "nou", "scor": null, "folosit": 3}], "scor": null, "zile_stat": 7, "T": {"generare": 66, "postare": 67, "idei": 67, "public": 22, "ploaie": 2}, "stare": 78}, {"id": "germana", "titlu": "Hai pe Germana", "personaj": "covrig", "cine": "Herr Brezel", "conturi": [{"id": "yt:haipegermana", "nume": "YouTube Hai pe Germana", "ore": ["18:00"], "med": null, "urm": 4, "urm_data": "2026-12-07", "stat": null}], "pe_zi": 1, "tinta_zi": 1.0, "ultima": null, "ore_de_la": null, "ult24": 0, "ult3": 0, "viitor": 0, "zile_rez": 0.0, "neconf": 0, "prod7": 0, "grafic": [{"z": "24.11", "p": 0, "n": 0}, {"z": "25.11", "p": 0, "n": 0}, {"z": "26.11", "p": 0, "n": 0}, {"z": "27.11", "p": 0, "n": 0}, {"z": "28.11", "p": 0, "n": 0}, {"z": "29.11", "p": 0, "n": 0}, {"z": "30.11", "p": 0, "n": 0}, {"z": "01.12", "p": 0, "n": 0}, {"z": "02.12", "p": 0, "n": 0}, {"z": "03.12", "p": 0, "n": 0}, {"z": "04.12", "p": 0, "n": 0}, {"z": "05.12", "p": 0, "n": 0}, {"z": "06.12", "p": 0, "n": 0}, {"z": "07.12", "p": 0, "n": 0}], "prod": [{"z": "24.11", "p": 0}, {"z": "25.11", "p": 0}, {"z": "26.11", "p": 0}, {"z": "27.11", "p": 0}, {"z": "28.11", "p": 0}, {"z": "29.11", "p": 0}, {"z": "30.11", "p": 0}, {"z": "01.12", "p": 0}, {"z": "02.12", "p": 0}, {"z": "03.12", "p": 0}, {"z": "04.12", "p": 0}, {"z": "05.12", "p": 0}, {"z": "06.12", "p": 0}, {"z": "07.12", "p": 0}], "serii": [{"id": "lectii-germana", "nume": "Lecție lungă de germană", "status": "nou", "scor": null, "folosit": 0}], "scor": null, "zile_stat": null, "T": {"generare": 0, "postare": 0, "idei": 17, "public": 10, "ploaie": 2}, "stare": 18}], "claude": {"generat": "2026-12-07T13:54Z", "plan": "Max 5x", "ferestre": [{"nume": "5 ore", "proc": 8, "reset": "2026-12-07T16:00:00Z"}, {"nume": "săptămână", "proc": 1, "reset": "2026-12-11T18:00:00Z"}]}, "coada": {"total": 120, "programat": 65, "publicat": 53, "fara_link": 33}, "post": {"sarite": 43, "total": 60, "mac": 13}};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#gen').textContent='actualizată '+D.generat;
+const ecr=id=>{document.querySelectorAll('.ecran').forEach(e=>e.classList.toggle('on',e.id==id));document.querySelectorAll('#nav .b').forEach(b=>b.classList.toggle('on',b.dataset.e==id||(id!='hol'&&['casa','camera'].includes(id)&&b.dataset.e=='hol')));window.scrollTo({top:0})};
+document.querySelectorAll('#nav .b').forEach(b=>b.onclick=()=>{ecr(b.dataset.e);history.replaceState(null,'','#'+b.dataset.e)});
+
+const grade=T=>Math.round(4+T*0.26), culT=T=>T>=67?'var(--cald)':T>=40?'var(--galben)':'var(--rece)';
+const dispo=s=>s>=67?'fericit':s>=40?'normal':'trist';
+const culD={fericit:'var(--verde)',normal:'var(--galben)',trist:'var(--rece)'};
+const textD={fericit:'în formă',normal:'așa și așa',trist:'plouat'};
+
+// ---------- PERSONAJE
+function fata(m,cx,cy,r){const gura=m=='fericit'?`M${cx-r*.4},${cy+r*.35} Q${cx},${cy+r*.8} ${cx+r*.4},${cy+r*.35}`:m=='trist'?`M${cx-r*.35},${cy+r*.6} Q${cx},${cy+r*.25} ${cx+r*.35},${cy+r*.6}`:`M${cx-r*.3},${cy+r*.48} L${cx+r*.3},${cy+r*.48}`;
+ const spr=m=='trist'?`<path d="M${cx-r*.55},${cy-r*.42} L${cx-r*.15},${cy-r*.3} M${cx+r*.55},${cy-r*.42} L${cx+r*.15},${cy-r*.3}" stroke="#3b2f25" stroke-width="3" stroke-linecap="round"/>`:m=='fericit'?`<path d="M${cx-r*.55},${cy-r*.36} Q${cx-r*.35},${cy-r*.55} ${cx-r*.15},${cy-r*.36} M${cx+r*.15},${cy-r*.36} Q${cx+r*.35},${cy-r*.55} ${cx+r*.55},${cy-r*.36}" stroke="#3b2f25" stroke-width="3" fill="none" stroke-linecap="round"/>`:'';
+ const ochi=m=='fericit'?`<path d="M${cx-r*.48},${cy-r*.05} Q${cx-r*.33},${cy-r*.22} ${cx-r*.18},${cy-r*.05} M${cx+r*.18},${cy-r*.05} Q${cx+r*.33},${cy-r*.22} ${cx+r*.48},${cy-r*.05}" stroke="#3b2f25" stroke-width="3.2" fill="none" stroke-linecap="round"/>`:`<circle cx="${cx-r*.33}" cy="${cy-r*.08}" r="${r*.09}" fill="#3b2f25"/><circle cx="${cx+r*.33}" cy="${cy-r*.08}" r="${r*.09}" fill="#3b2f25"/>`;
+ const lac=m=='trist'?`<path d="M${cx+r*.36},${cy+r*.05} q4,9 0,12 q-4,-3 0,-12z" fill="#7fb6e6"/>`:'';
+ return spr+ochi+`<path d="${gura}" stroke="#3b2f25" stroke-width="3.2" fill="${m=='fericit'?'#b8584a':'none'}" stroke-linecap="round"/>`+lac}
+const SVGP={
+ bunic:m=>`<svg viewBox="0 0 200 270"><path d="M45,270 Q50,160 100,150 Q150,160 155,270z" fill="#7a5a43"/><rect x="62" y="185" width="76" height="52" rx="4" fill="#b23b3b" transform="rotate(-6 100 210)"/><text x="100" y="216" font-size="13" fill="#f4e6c8" text-anchor="middle" transform="rotate(-6 100 210)">ISTORIE</text><circle cx="100" cy="95" r="52" fill="#f1c9a5"/><path d="M52,98 Q60,175 100,178 Q140,175 148,98 Q130,130 100,128 Q70,130 52,98z" fill="#f3f1ec"/><path d="M50,80 Q55,38 100,36 Q145,38 150,80 Q140,55 100,56 Q60,55 50,80z" fill="#e9e6df"/><circle cx="83" cy="90" r="13" fill="none" stroke="#6b5a48" stroke-width="3"/><circle cx="117" cy="90" r="13" fill="none" stroke="#6b5a48" stroke-width="3"/><path d="M96,90 L104,90" stroke="#6b5a48" stroke-width="3"/>${fata(m,100,100,40).replace(/#b8584a/,'#b8584a')}</svg>`,
+ bufnita:m=>`<svg viewBox="0 0 200 270"><ellipse cx="100" cy="170" rx="70" ry="92" fill="#8a6342"/><ellipse cx="100" cy="195" rx="46" ry="60" fill="#e9d6b3"/><path d="M40,90 L60,60 L80,88z M160,90 L140,60 L120,88z" fill="#8a6342"/><circle cx="74" cy="118" r="26" fill="#fff"/><circle cx="126" cy="118" r="26" fill="#fff"/><path d="M92,136 L108,136 L100,150z" fill="#e8a23b"/><rect x="58" y="48" width="84" height="12" fill="#2f2f3a"/><path d="M50,48 L100,30 L150,48 L100,62z" fill="#2f2f3a"/><path d="M146,48 L156,80" stroke="#e0a92e" stroke-width="3"/>${fata(m,100,128,46).replace(/<path d="M[^"]*Q[^"]*" stroke="#3b2f25" stroke-width="3.2" fill="(#b8584a|none)" stroke-linecap="round"\/>$/,'')}</svg>`,
+ cantareata:m=>`<svg viewBox="0 0 200 270"><path d="M50,270 Q55,170 100,165 Q145,170 150,270z" fill="#6c4a8a"/><path d="M48,110 Q40,40 100,38 Q160,40 152,110 L158,190 Q130,150 100,150 Q70,150 42,190z" fill="#5a2f6e"/><circle cx="100" cy="105" r="46" fill="#f3cfae"/><path d="M58,92 Q70,55 100,58 Q130,55 142,92 Q128,70 100,72 Q72,70 58,92z" fill="#5a2f6e"/><rect x="134" y="140" width="8" height="60" rx="3" fill="#333"/><circle cx="138" cy="136" r="11" fill="#555"/>${m=='dorm'?`<path d="M80,100 Q87,106 94,100 M106,100 Q113,106 120,100" stroke="#3b2f25" stroke-width="3" fill="none"/><path d="M92,124 L108,124" stroke="#3b2f25" stroke-width="3"/><text x="140" y="60" font-size="22" fill="#8a7a68">z</text><text x="156" y="40" font-size="16" fill="#8a7a68">z</text>`:fata(m,100,108,38)}</svg>`,
+ covrig:m=>`<svg viewBox="0 0 200 270"><path d="M100,250 C30,250 20,150 70,140 C110,132 120,190 100,200 C80,190 90,132 130,140 C180,150 170,250 100,250z" fill="none" stroke="#b0682e" stroke-width="26" stroke-linecap="round"/><g fill="#fff6e0"><circle cx="60" cy="200" r="3"/><circle cx="140" cy="205" r="3"/><circle cx="100" cy="240" r="3"/><circle cx="80" cy="160" r="3"/></g><circle cx="100" cy="88" r="48" fill="#d4934f"/><rect x="66" y="32" width="68" height="16" rx="3" fill="#2b2b2b"/><rect x="78" y="10" width="44" height="26" rx="4" fill="#2b2b2b"/><rect x="78" y="28" width="44" height="6" fill="#d22"/><rect x="78" y="34" width="44" height="2" fill="#f2c200"/>${fata(m,100,92,40)}</svg>`,
+};
+function personaj(p,m,mare){let inner;
+ if(p=='turbo')inner=`<img src="img/turbo-${m}.png" alt="Nea Turbo ${m}">`;
+ else if(p=='orfeu')inner=`<img src="img/orfeu.jpg" alt="Orfeu" style="border-radius:50% 50% 8px 8px;object-fit:cover;height:${mare?'100%':'86%'};${m=='fericit'?'':m=='trist'?'filter:grayscale(.6) brightness(.9)':'filter:saturate(.85)'}">`;
+ else inner=(SVGP[p]||SVGP.bunic)(m);
+ const nor=m=='trist'?`<div class="nor">${[8,22,36,50,62].map((x,i)=>`<i style="left:${x}px;animation-delay:${i*.18}s"></i>`).join('')}</div>`:'';
+ const sc=m=='fericit'?`<div class="scantei">${[[6,20],[82,8],[90,60],[2,70]].map(([x,y],i)=>`<i style="left:${x}%;top:${y}%;animation-delay:${i*.4}s">✨</i>`).join('')}</div>`:'';
+ return `<div class="pers ${m=='dorm'?'normal':m}" style="${mare?'width:100%;height:100%':''}">${nor}${inner}${sc}</div>`}
+
+const salut=(c,m)=>{if(c.pauza)return 'Sssst… dorm. Seria e pe pauză.';
+ if(m=='fericit')return `Intră! Azi a mers: ${c.ult24} clipuri în 24 de ore.`;
+ if(m=='normal')return `Bună. ${c.ult24} clipuri ieri, mai e loc de bine.`;
+ return `Of… ${c.ult24?'doar '+c.ult24+' clipuri':'niciun clip'} în ultima zi. Intră să vezi de ce.`};
+
+// ---------- HOLUL
+$('#usi').innerHTML=D.case.map((c,i)=>{const m=c.pauza?'dorm':dispo(c.stare);const md=c.pauza?'trist':m;
+ return `<div class="loc" data-i="${i}"><div class="lampa" style="--lum:${c.pauza?'rgba(160,170,180,.25)':m=='fericit'?'rgba(255,205,120,.65)':m=='normal'?'rgba(255,215,150,.4)':'rgba(150,180,210,.35)'}"></div>
+ <div class="toc"><div class="interior" style="--cam:${m=='fericit'?'#fff0cf':m=='normal'?'#f6ead6':'#dfe6ec'}"><div class="balon">${esc(salut(c,m))}</div><div class="pers-loc" style="width:118px;height:180px">${personaj(c.personaj,m)}</div></div>
+ <div class="usa"><div class="placuta">${esc(c.titlu)}</div><div class="panou"></div><div class="panou"></div><div class="clanta"></div>${c.pauza?'<div class="lacat">🔒</div>':''}</div></div><div class="prag"></div>
+ <div class="eticheta"><b>${esc(c.cine)}</b><span class="dispozitie"><span class="punct" style="background:${culD[md]}"></span>${c.pauza?'pe pauză':textD[m]+' · '+c.stare+'/100'}</span></div></div>`}).join('');
+document.querySelectorAll('.loc').forEach(l=>l.onclick=ev=>{const p=$('#portal');p.style.setProperty('--x',ev.clientX+'px');p.style.setProperty('--y',ev.clientY+'px');p.classList.remove('go');void p.offsetWidth;p.classList.add('go');setTimeout(()=>{casa(+l.dataset.i);history.replaceState(null,'','#casa-'+D.case[+l.dataset.i].id)},450)});
+
+// ---------- CAMERELE (diagnostic)
+const CAM={
+ generare:{n:'Generarea',ic:'🔥',d:'soba casei: de aici ies clipurile'},
+ postare:{n:'Postatul',ic:'📮',d:'cât și când ies clipurile pe uși'},
+ idei:{n:'Ideile',ic:'💡',d:'varietatea: să nu se plictisească privitorul'},
+ public:{n:'Publicul',ic:'👀',d:'câți oameni se încălzesc la foc'},
+ ploaie:{n:'Cifrele',ic:'🌧',d:'ce se întoarce: vizualizări, comentarii'},
+};
+function problema(c,k){const T=c.T[k];
+ if(k=='postare'){if(c.pauza)return['Seria e pe pauză.','Pornește doar dacă Viorel zice.'];
+  if(T<40)return[`În ultimele 3 zile au ieșit ${c.ult3} clipuri din ~${Math.round(c.tinta_zi*3)} plănuite. Ultima postare: ${c.ultima||'—'}.`+(c.neconf?` ${c.neconf} clipuri programate n-au dovadă (link).`:''),'Mac-ul treaz la orele de postare; verificarea de 7:00 completează linkurile și recuperează ce s-a sărit.'];
+  return[`Se postează: ${c.ult3} clipuri în 3 zile (ținta ~${Math.round(c.tinta_zi*3)}).`,'Ține ritmul; mută clipurile slabe la orele bune.']}
+ if(k=='generare'){if(c.pauza)return['Soba e stinsă — seria e pe pauză.',''];
+  return[c.viitor<c.tinta_zi?`Rezervorul e aproape gol: ${c.viitor} clipuri gata pentru viitor (~${c.zile_rez} zile). În 7 zile s-au făcut ${c.prod7}.`:`În rezervor: ${c.viitor} clipuri (~${c.zile_rez} zile). Produse în 7 zile: ${c.prod7}.`,'Seara la 19:00 se fac clipurile de mâine; rezervor de 2 zile ca să nu înghețe casa când ceva se strică.']}
+ if(k=='idei'){const fol=c.serii.filter(s=>s.folosit).length;
+  return[`${fol} din ${c.serii.length} serii folosite în 14 zile. `+(fol<2?'Privitorul vede mereu același lucru.':'Varietatea e bună.'),'Serie nouă de probă o dată pe săptămână; seriile „rar” mai rar, nu oprite.']}
+ if(k=='public'){const m=c.conturi.filter(a=>a.med).map(a=>a.med);
+  return[m.length?`Un clip obișnuit adună ${Math.min(...m)}–${Math.max(...m)} vizualizări în 2 zile.`:'Nu avem încă mediane pentru acest canal.','Mai multe clipuri pe țevile groase, mai puține pe cele subțiri.']}
+ if(k=='ploaie')return[c.zile_stat==null?'Nu citim deloc cifrele acestui canal.':`Cifrele au fost citite ultima dată acum ${c.zile_stat} zile.`+(c.zile_stat>2?' Manometrul (scorul) decide pe date vechi!':''),'Inventarul de la 9:15 trebuie să scrie din nou în inventar.csv (oprit din 30 nov.). Comentariile: mi și vi dimineața.'];
+}
+
+function casa(i){const c=D.case[i];const m=c.pauza?'dorm':dispo(c.stare);
+ const usita=(k,cls)=>{const T=c.T[k];return `<div class="cam ${cls}" data-k="${k}"><div class="val" style="--a:${(T/100*.55).toFixed(2)}"></div><div class="nume">${CAM[k].ic} ${CAM[k].n}</div><div style="display:flex;gap:10px;align-items:center"><div class="usita">${T<40?`<div class="ger" style="--ger:${(.55+(1-T/40)*.4).toFixed(2)}"></div><div class="turturi"></div>`:""}</div><div class="termo"><div class="tub"><i style="height:${Math.max(6,T)}%;background:${culT(T)}"></i></div><b style="color:${culT(T)}">${grade(T)}°</b></div></div><div class="sub">${CAM[k].d}</div></div>`};
+ const Tg=c.T.generare;const filme=Math.round(Tg/12);
+ const fl=Array.from({length:filme},(_,j)=>{const a=j/filme*6.28;return `<span class="film" style="--dx:${Math.cos(a)*150}px;--dy:${Math.sin(a)*110}px;--d:${2.4+j%3*.5}s;animation-delay:${j*.35}s">🎬</span>`}).join('');
+ $('#casa').innerHTML=`<div class="bara-casa"><button class="b" id="inapoi">← holul</button><div style="width:70px;height:96px">${personaj(c.personaj,m)}</div><div class="zice"><b>${esc(c.cine)}</b> · ${esc(c.titlu)}<br>${esc(salut(c,m))} Camerele reci au ușa înghețată — apasă pe ele să vezi problema.</div></div>
+ <div class="plan">
+  <div class="cam c-extra"><b style="color:var(--t)">Temperaturi</b>${Object.keys(CAM).map(k=>`<span>${CAM[k].ic} ${CAM[k].n}: <b style="color:${culT(c.T[k])}">${grade(c.T[k])}°</b></span>`).join('<br>')}</div>
+  ${usita('idei','c-idei')}${usita('ploaie','c-ploaie')}
+  <div class="cam inima" data-k="generare" style="--foc:${Tg>=67?'#ffc982':Tg>=40?'#ffe1b0':'#e9eef2'};--str:${Math.round(Tg/5)}px"><div class="val" style="--a:${(Tg/100*.6).toFixed(2)}"></div>${fl}<div class="soba">${c.pauza?'🧊':Tg<40?'🕯️':'🔥'}</div><div class="nume">Generarea clipurilor</div><div class="termo"><div class="tub"><i style="height:${Math.max(6,Tg)}%;background:${culT(Tg)}"></i></div><b style="color:${culT(Tg)}">${grade(Tg)}°</b></div><div class="sub">în rezervor: ${c.viitor} clipuri · făcute în 7 zile: ${c.prod7}<br>apasă: consumul Claude, live</div></div>
+  ${usita('postare','c-postare')}
+  <div class="cam c-extra2" style="cursor:default"><div class="nume">🚪 Ușile spre public</div><div class="sub">${c.conturi.map(a=>esc(a.nume)).join('<br>')}</div></div>
+  ${usita('public','c-public')}
+ </div>`;
+ $('#inapoi').onclick=()=>{ecr('hol');history.replaceState(null,'','#hol')};
+ document.querySelectorAll('#casa [data-k]').forEach(e=>e.onclick=()=>camera(i,e.dataset.k));
+ ecr('casa')}
+
+// grafic cu bare (posturi pe zi)
+function bare(data,cheie,tinta,cul){const W=520,H=150,n=data.length,bw=W/n-6,mx=Math.max(tinta*1.3,...data.map(d=>d[cheie]+(d.n||0)),1);
+ let s=`<svg viewBox="0 0 ${W} ${H+24}">`;data.forEach((d,j)=>{const x=j*(W/n)+3,h=d[cheie]/mx*H,hn=(d.n||0)/mx*H;
+  s+=`<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" rx="3" fill="${cul}"/>`+(hn?`<rect x="${x}" y="${H-h-hn}" width="${bw}" height="${hn}" rx="3" fill="none" stroke="${cul}" stroke-dasharray="3 2"/>`:'')+`<text x="${x+bw/2}" y="${H+14}" font-size="9" text-anchor="middle" fill="#8a7a68">${d.z.slice(0,2)}</text>`+(d[cheie]?`<text x="${x+bw/2}" y="${H-h-3-hn}" font-size="9" text-anchor="middle" fill="#3b2f25">${d[cheie]}</text>`:'')});
+ if(tinta){const y=H-tinta/mx*H;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#e8743b" stroke-dasharray="5 4"/><text x="2" y="${y-4}" font-size="9" text-anchor="start" fill="#e8743b">ținta ${Math.round(tinta*10)/10}/zi</text>`}
+ return s+'</svg>'}
+
+function cadran(proc,eticheta,reset){const r=52,L=2*Math.PI*r,cul=proc>=85?'var(--cald)':proc>=60?'var(--galben)':'var(--verde)';
+ return `<div class="cadran"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="${r}" fill="none" stroke="#efe3cf" stroke-width="12"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="${cul}" stroke-width="12" stroke-dasharray="${L*(100-proc)/100} ${L}" transform="rotate(-90 66 66)" stroke-linecap="round"/><text x="66" y="64" text-anchor="middle" font-size="24" font-weight="600" fill="#3b2f25">${100-proc}%</text><text x="66" y="82" text-anchor="middle" font-size="10" fill="#8a7a68">rămas</text></svg><div><b>${eticheta}</b></div><div class="mic">se golește la reset în <span class="numarator" data-t="${reset}">…</span></div></div>`}
+function numara(){document.querySelectorAll('.numarator').forEach(e=>{let s=Math.max(0,(new Date(e.dataset.t)-Date.now())/1000);const z=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60),se=Math.floor(s%60);e.textContent=(z?z+'z ':'')+h+'h '+String(mi).padStart(2,'0')+'m '+String(se).padStart(2,'0')+'s'})}
+setInterval(numara,1000);
+
+function camera(i,k){const c=D.case[i];const T=c.T[k];const [pb,pt]=problema(c,k);const m=c.pauza?'dorm':dispo(c.stare);
+ let rame='';
+ if(k=='postare'){rame=`<div class="rama grafic"><b>Când am postat (14 zile)</b><div class="mic">bară plină = postat cu dovadă · contur punctat = programat fără link</div>${bare(c.grafic,'p',c.tinta_zi,'#a8693e')}</div>
+  <div class="rama"><b>Ultima postare</b><div style="font-size:26px;font-weight:600;color:${culT(T)}">${c.ultima||'—'}</div><div class="mic">${c.ore_de_la!=null?'acum '+c.ore_de_la+' ore':''} · în ultimele 24h: ${c.ult24} · în 3 zile: ${c.ult3}</div>
+  <table style="margin-top:8px"><tr><th>Ușa (contul)</th><th>Ore</th></tr>${c.conturi.map(a=>`<tr><td>${esc(a.nume)}</td><td>${(a.ore||[]).join(', ')}</td></tr>`).join('')}</table></div>`}
+ if(k=='generare'){const cl=D.claude;
+  rame=`<div class="rama"><b>⚡ Combustibilul: Claude (${cl?esc(cl.plan):'?'})</b><div class="mic">citit la ${cl?new Date(cl.generat).toLocaleString('ro-RO',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'—'} · ceasul de reset merge live</div><div class="ceas" style="margin-top:8px">${cl?cl.ferestre.map(f=>cadran(f.proc,'limita de '+f.nume,f.reset)).join(''):'nimic citit încă'}</div></div>
+  <div class="rama grafic"><b>Clipuri făcute pe zi (14 zile)</b>${bare(c.prod,'p',c.tinta_zi,'#e8743b')}</div>
+  <div class="rama"><b>Rezervorul</b><div style="font-size:26px;font-weight:600;color:${culT(T)}">${c.viitor} clipuri</div><div class="mic">ajung pentru ~${c.zile_rez} zile la ritmul de ${c.tinta_zi}/zi</div></div>`}
+ if(k=='idei'){const mx=Math.max(1.5,...c.serii.map(s=>s.scor||0));const col={prioritar:'#6fa860',normal:'#a8693e',rar:'#e0a92e',pauza:'#5c9bd1',nou:'#b9a58b'};
+  rame=`<div class="rama"><b>Raftul cu serii</b><div class="mic">înălțimea = scorul · culoarea = statusul · ⭐ = folosită în 14 zile</div><div class="raft" style="margin-top:8px">${c.serii.map(s=>`<div class="carte" title="${esc(s.nume)} · scor ${s.scor??'—'} · folosită ${s.folosit}×" style="height:${Math.max(24,(s.scor||.3)/mx*140)}px;background:${col[s.status]||'#b9a58b'}">${esc(s.id)}${s.folosit?' ⭐':''}</div>`).join('')}</div></div>
+  <div class="rama"><table><tr><th>Serie</th><th>Status</th><th>Scor</th><th>Folosită (14z)</th></tr>${c.serii.map(s=>`<tr><td>${esc(s.nume)}</td><td><span class="tag">${s.status||'—'}</span></td><td>${s.scor??'—'}</td><td>${s.folosit}</td></tr>`).join('')}</table></div>`}
+ if(k=='public'){const mx=Math.max(...c.conturi.map(a=>a.med||0),1);
+  rame=`<div class="rama"><b>Câți se încălzesc la foc (mediana la 2 zile)</b>${c.conturi.map(a=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between"><span>${esc(a.nume)}</span><b>${a.med??'—'}</b></div><div class="bara"><i style="width:${(a.med||0)/mx*100}%;background:var(--cald)"></i></div></div>`).join('')}</div>
+  <div class="rama"><b>Urmăritori</b><table>${c.conturi.map(a=>`<tr><td>${esc(a.nume)}</td><td><b>${a.urm??'—'}</b></td><td class="mic">${a.urm_data||'necitit'}</td></tr>`).join('')}</table></div>`}
+ if(k=='ploaie'){rame=`<div class="rama"><b>Când s-au citit ultima dată cifrele</b><table>${c.conturi.map(a=>{const z=a.stat?Math.round((Date.now()-new Date(a.stat))/864e5):null;return `<tr><td>${esc(a.nume)}</td><td><b style="color:${z==null||z>2?'var(--rece)':'var(--verde)'}">${a.stat||'niciodată'}</b></td><td class="mic">${z==null?'':'acum '+z+' zile'}</td></tr>`}).join('')}</table></div>
+  <div class="rama"><b>Comentariile</b><p class="mic" style="margin:4px 0">Răspunsuri doar miercuri și vineri dimineața. Primele ore după postare contează cel mai mult la algoritm.</p></div>`}
+ $('#camera').innerHTML=`<div class="bara-casa"><button class="b" id="inapoi2">← casa lui ${esc(c.cine)}</button><button class="b" id="hol2">holul</button></div>
+ <div class="perete" style="background:linear-gradient(${T>=67?'#fff1de':T>=40?'#f7efe2':'#eef2f5'} 0 82%,#d9c3a0 82%)">
+  <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:260px"><h2>${CAM[k].ic} ${CAM[k].n} <span style="color:${culT(T)}">${grade(T)}°C</span></h2><div class="mic">${esc(c.titlu)} · ${CAM[k].d}</div>
+  <div class="bilet ${T>=67?'bun':''}" style="margin-top:12px"><h3>${T>=67?'Merge bine':'Problema'}</h3>${esc(pb)}${pt?`<p class="mic" style="margin:6px 0 0">Ce încălzește camera: ${esc(pt)}</p>`:''}</div></div>
+  <div style="width:90px;height:124px">${personaj(c.personaj,T>=67?'fericit':T>=40?'normal':'trist')}</div></div>
+  <div class="rame">${rame}</div></div>`;
+ history.replaceState(null,'','#casa-'+c.id+'/'+k);$('#inapoi2').onclick=()=>{casa(i);history.replaceState(null,'','#casa-'+c.id)};$('#hol2').onclick=()=>ecr('hol');numara();ecr('camera')}
+
+// ---------- SCURGERI / PRĂBUȘIRI / ZIUA / CUM
+const C=D.coada,P=D.post;
+const S=[
+ {g:3,u:'postare',t:'Postări pierdute când Mac-ul doarme',n:`${P.sarite} din ${P.total} postări automate sărite („ora a trecut”); ${P.mac} sigur cu Mac-ul închis.`,f:'Mac-ul trezit automat înainte de orele de postare sau lăsat deschis pe încărcător.'},
+ {g:3,u:'ploaie',t:'Manometrul lucrează pe cifre vechi',n:'inventar.csv n-a mai fost scris din 30 nov.; scorul seriilor (prioritar/rar/pauză) se calculează pe date de acum o săptămână.',f:'Inventarul de la 9:15 trebuie reparat să scrie din nou măsurătorile.'},
+ {g:3,u:'postare',t:'GKD și Instagram @mituri.povestite nu sunt pe postarea automată',n:'„nu e conectat (rulează conecteaza.py)”: merg doar din Chrome, de mână.',f:'O dată: Viorel rulează conecteaza.py și aprobă în browser.'},
+ {g:2,u:'generare',t:'Un singur Chrome pentru toată casa',n:'La 7:00 se ciocnesc Clay Nations și verificarea de dimineață.',f:'Decalare (cu OK-ul lui Viorel) sau al doilea profil Chrome.'},
+ {g:2,u:'postare',t:'Programate fără dovadă',n:`${C.fara_link} din ${C.programat} rânduri „programat” n-au link.`,f:'Verificările de 7:00 și 19:00 completează linkul.'},
+ {g:2,u:'generare',t:'Rezervor subțire',n:'Clipurile se fac seara pentru a doua zi; dacă seara cade, a doua zi casa e rece.',f:'Rezervor de 2 zile.'},
+ {g:2,u:'public',t:'Prea multe uși subțiri',n:'Vyember ~35, Facebook ~210, Moșul Povestitor ~270 vizualizări pe clip.',f:'Mai mult pe Instagram mituri (2.451), GKD (1.074), TikTok (~950).'},
+ {g:1,u:'public',t:'Instagram primește clipuri comprimate',n:'Chrome urcă maxim 10 MB → Reels în 540p.',f:'Originalele din ~/Desktop/de postat/ urcate de Viorel, sau postare prin API după conectare.'},
+ {g:1,u:'ploaie',t:'Comentariile așteaptă 5 zile',n:'Răspunsuri doar mi/vi.',f:'Un răspuns scurt în prima oră (dacă Viorel vrea).'},
+];
+$('#ls').innerHTML=S.map(s=>`<div class="card ${s.g==3?'':s.g==2?'g':'v'}"><h3>${esc(s.t)} <span class="tag">${CAM[s.u].ic} ${CAM[s.u].n}</span></h3><p>${esc(s.n)}</p><p class="m">Peticul: ${esc(s.f)}</p></div>`).join('');
+const PR=[
+ ['Mac-ul oprit sau adormit',5,5,'Toate sobele se sting: sarcinile programate și postarea la 5 min.'],
+ ['Deconectare din Chrome / CAPTCHA',3,4,'Contul trece pe „de-urcat”, notificare pe telefon; doar Viorel se reconectează.'],
+ ['Tokenul Meta expiră',3,4,'Facebook nu mai postează automat.'],
+ ['ElevenLabs se termină pe 8 dec.',5,2,'Vocea lui Turbo trece pe Gemini (Riko).'],
+ ['Pagina Studio / TikTok se schimbă',3,3,'Click-urile automate nu mai găsesc butoanele.'],
+ ['Limita Claude la jumătatea rulării',2,3,'Rularea se oprește; poate rămâne Chrome blocat.'],
+ ['Limita de imagini Gemini',3,2,'Scenele se fac din cod, mai slab.'],
+ ['Avertisment / strike pe un cont',1,5,'Ușa se închide de tot.'],
+ ['Bugetul',2,2,'Flow și ElevenLabs costă; restul e gratis.'],
+];
+$('#lp').innerHTML=PR.sort((a,b)=>b[1]*b[2]-a[1]*a[2]).map(([t,p,g,c])=>{const r=p*g;return `<div class="card ${r>=15?'':r>=8?'g':'v'}"><h3>${esc(t)} <span class="tag">risc ${r}/25</span></h3><p>${esc(c)}</p><div class="bara"><i style="width:${r*4}%;background:${r>=15?'var(--cald)':r>=8?'var(--galben)':'var(--verde)'}"></i></div></div>`}).join('');
+$('#lz').innerHTML=[['la 5 min','posteaza.py — postarea automată (Facebook)'],['07:00','Verificare + postare → anunț pe telefon'],['07:00','Clay Nations (aceeași oră, același Chrome)'],['08:00','Credite'],['09:15','Inventar + scor (manometrul)'],['09:30','Producție + mit'],['09:45','Statistici'],['13:00','Turbo → YouTube'],['14:00','Turbo → TikTok'],['14:30','Producție + zodii · Turbo → Instagram'],['15:00','Turbo → Facebook'],['17:00','Moșul Povestitor → YouTube'],['18:30','Producție + mit'],['19:00','Verificare de seară + clipurile de mâine → telefon'],['21:30','Producția termină'],['mi, vi','Răspunsuri la comentarii'],['miercuri','Turbo: pauză']].map(([o,t])=>`<b>${o}</b><span>${esc(t)}</span>`).join('');
+$('#lc').innerHTML=[['Holul','Fiecare canal e o ușă. Personajul e vesel, așa-și-așa sau plouat după ultima zi: 60% cât s-a postat în ultimele 24 de ore față de țintă, 40% scorul clipurilor lui.'],['Casa','În mijloc arde soba — generarea clipurilor. În jur, ușile camerelor: postatul, ideile, publicul, cifrele. Fiecare are termometru: rece (albastru, ușă înghețată) înseamnă problemă, cald înseamnă că merge.'],['Temperaturi','Postatul = clipuri ieșite în 3 zile ÷ țintă. Generarea = rezervor + clipuri făcute în 7 zile. Ideile = câte serii folosite + cel mai bun scor. Publicul = mediana de vizualizări. Cifrele = cât de proaspete sunt statisticile.'],['Combustibilul','În camera generării: cât mai ai din limitele Claude. Procentul e citit la fiecare actualizare a casei; ceasul până la reset merge live.'],['Siguranță','Pagina nu conține parole, chei, ID-uri de canal sau date private.']].map(([t,p])=>`<div class="card v"><h3>${t}</h3><p>${esc(p)}</p></div>`).join('');
+
+if(location.search.includes('deschis'))document.body.classList.add('deschis');
+// link direct
+const h=location.hash.slice(1);if(h.startsWith('casa-')){const [ci,k]=h.slice(5).split('/');const i=D.case.findIndex(c=>c.id==ci);if(i>=0){casa(i);if(k&&CAM[k])camera(i,k)}}else if(h&&$('#'+h)&&!['casa','camera'].includes(h))ecr(h);
+</script></body></html>
