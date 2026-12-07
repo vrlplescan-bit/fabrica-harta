@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Instalația — harta fabricii de clipuri</title>
+<style>
+:root{--bg:#0b1420;--p:#12202f;--l:#1d3247;--t:#d7e3ee;--m:#7f97ad;--apa:#3fa9f5;--rau:#ff5a5f;--galben:#f5b83f;--verde:#4cd08a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:13px/1.45 -apple-system,system-ui,sans-serif}
+header{display:flex;align-items:baseline;gap:10px;padding:10px 14px;border-bottom:1px solid var(--l);flex-wrap:wrap}
+h1{font-size:15px;margin:0}small,.m{color:var(--m)}
+nav{display:flex;gap:3px;flex-wrap:wrap;margin-left:auto}
+button{font:10px/1 inherit;font-family:inherit;padding:3px 6px;border:1px solid var(--l);background:var(--p);color:var(--m);border-radius:4px;cursor:pointer}
+button:hover{color:var(--t)}button.on{background:var(--apa);color:#00131f;border-color:var(--apa)}
+main{padding:12px 14px;max-width:1150px;margin:auto}
+.pag{display:none}.pag.on{display:block}
+svg{width:100%;height:auto;display:block}
+.nod rect{fill:var(--p);stroke:var(--l);stroke-width:1.5;cursor:pointer}.nod:hover rect,.nod.sel rect{stroke:var(--apa)}
+.nod text{fill:var(--t);font-size:13px;text-anchor:middle;pointer-events:none}.nod .s{fill:var(--m);font-size:10px}
+.teava{fill:none;stroke:#1f4766;stroke-width:9;stroke-linecap:round}
+.curge{fill:none;stroke:var(--apa);stroke-width:3;stroke-dasharray:6 10;animation:c 1.2s linear infinite}
+.curge.slab{stroke-opacity:.35}
+@keyframes c{to{stroke-dashoffset:-16}}
+.picatura{fill:var(--rau);cursor:pointer;animation:p 1.8s ease-in infinite}
+@keyframes p{0%{transform:translateY(0);opacity:1}80%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+.fisura{fill:var(--rau);cursor:pointer}
+#info{background:var(--p);border:1px solid var(--l);border-radius:6px;padding:10px 12px;margin-top:8px;min-height:64px}
+#info b{color:var(--apa)}
+.cifre{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:10px 0}
+.cifra{background:var(--p);border:1px solid var(--l);border-radius:6px;padding:7px 9px}.cifra b{display:block;font-size:19px}
+.cifra.r b{color:var(--rau)}.cifra.g b{color:var(--galben)}.cifra.v b{color:var(--verde)}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--l)}th{color:var(--m);font-weight:500}
+.tag{font-size:10px;padding:1px 5px;border-radius:3px;background:var(--l)}
+.tag.prioritar{background:#174d33;color:var(--verde)}.tag.rar{background:#4d3a12;color:var(--galben)}.tag.pauza{background:#4d1719;color:var(--rau)}
+.card{background:var(--p);border:1px solid var(--l);border-left:3px solid var(--rau);border-radius:5px;padding:8px 10px;margin:6px 0}
+.card.g{border-left-color:var(--galben)}.card.v{border-left-color:var(--verde)}
+.card h3{margin:0 0 3px;font-size:13px}.card p{margin:2px 0}
+.bara{height:5px;background:var(--l);border-radius:3px;overflow:hidden;margin-top:3px}.bara i{display:block;height:100%;background:var(--apa)}
+.ora{display:grid;grid-template-columns:52px 1fr;gap:2px 10px}.ora b{color:var(--apa);font-variant-numeric:tabular-nums}
+.filtre{display:flex;gap:3px;margin:6px 0;flex-wrap:wrap}
+footer{color:var(--m);font-size:11px;padding:16px 14px;text-align:center}
+</style></head><body>
+<header><h1>💧 Instalația fabricii de clipuri</h1><small id="gen"></small>
+<nav id="nav">
+<button data-p="harta" class="on">Harta</button><button data-p="scurgeri">Scurgeri</button><button data-p="prabusiri">Prăbușiri</button>
+<button data-p="ziua">Ziua</button><button data-p="conturi">Țevi</button><button data-p="serii">Surse</button><button data-p="reguli">Reguli</button>
+</nav></header>
+<main>
+<section class="pag on" id="harta">
+<div class="cifre" id="cifre"></div>
+<svg viewBox="0 0 1000 430" id="svg"></svg>
+<div id="info"><span class="m">Apasă pe un bazin sau pe o picătură roșie (scurgere). Apa curge de la stânga la dreapta, ploaia se întoarce prin manometru înapoi la izvor.</span></div>
+</section>
+<section class="pag" id="scurgeri"><p class="m">Locuri pe unde apa (munca) se pierde fără să ajungă în grădină (la public). Ordonate după cât costă.</p>
+<div class="filtre" id="fs"></div><div id="ls"></div></section>
+<section class="pag" id="prabusiri"><p class="m">Ce poate face toată instalația să cadă. Probabilitate × pagubă, plus ce se întâmplă singur și ce trebuie făcut.</p><div id="lp"></div></section>
+<section class="pag" id="ziua"><p class="m">Robinetele: când se deschide fiecare, ora Germaniei. Rulările sunt sarcini programate pe Mac — dacă Mac-ul doarme, robinetul rămâne închis.</p><div class="ora" id="lz"></div></section>
+<section class="pag" id="conturi"><p class="m">Fiecare țeavă = un cont. Mediana = câte vizualizări are un clip obișnuit după ~2 zile.</p><div class="filtre" id="fc"></div><table id="tc"></table></section>
+<section class="pag" id="serii"><p class="m">Izvoarele: fiecare serie de clipuri și cât de bine curge (scor 1,0 = cât un clip obișnuit pe acel cont).</p><table id="tsr"></table></section>
+<section class="pag" id="reguli"><div id="lr"></div></section>
+</main>
+<footer>Generată automat din fișierele fabricii · fără parole, chei sau date private · Elvis pentru Viorel</footer>
+<script>
+const D={"generat": "07.12.2026 14:40", "scor_data": "2026-12-07 09:19", "coada": {"total": 120, "programat": 65, "publicat": 53, "de_publicat": 2, "fara_link": 33, "viitor": 4}, "post": {"ok": 17, "sarite": 43, "mac": 13}, "conturi": [{"id": "yt:mosul-povestitor", "nume": "YouTube Moșul Povestitor", "sloturi": ["17:00"], "pauza": false, "med": 270, "urm": "448", "urm_data": "2026-12-07", "coada": 12}, {"id": "yt:neaturbo", "nume": "YouTube Moșul pe Steroizi", "sloturi": ["13:00"], "pauza": false, "med": 170, "urm": "108", "urm_data": "2026-12-07", "coada": 11}, {"id": "yt:gkd", "nume": "YouTube General Knowledge Daily", "sloturi": ["06:00", "13:00", "18:00"], "pauza": false, "med": 1074, "urm": "38", "urm_data": "2026-12-07", "coada": 17}, {"id": "tt:binecaestiaici", "nume": "TikTok @binecaestiaici", "sloturi": ["09:30", "14:30", "18:30"], "pauza": false, "med": 975, "urm": "215", "urm_data": "2026-11-29", "coada": 16}, {"id": "tt:mosulpesteroizi", "nume": "TikTok @mosulpesteroizi", "sloturi": ["14:00"], "pauza": false, "med": 937, "urm": "190", "urm_data": "2026-11-29", "coada": 10}, {"id": "ig:mosulpesteroizi", "nume": "Instagram @mosulpesteroizi", "sloturi": ["14:30"], "pauza": false, "med": 1205, "urm": "55", "urm_data": "2026-11-29", "coada": 11}, {"id": "ig:mituri-povestite", "nume": "Instagram @mituri.povestite „Bine că ești aici | Mituri”", "sloturi": ["09:30", "14:30", "18:30"], "pauza": false, "med": 2451, "urm": "108", "urm_data": "2026-11-29", "coada": 14}, {"id": "fb:mosul-pe-steroizi", "nume": "Facebook pagina Moșul pe Steroizi", "sloturi": ["15:00"], "pauza": false, "med": 215, "urm": "", "urm_data": "", "coada": 10}, {"id": "fb:invat-si-povestesc", "nume": "Facebook pagina Învăț și povestesc", "sloturi": ["09:30", "14:30", "18:30"], "pauza": false, "med": 208, "urm": "", "urm_data": "", "coada": 13}, {"id": "yt:vyember", "nume": "YouTube Vyember", "sloturi": ["12:00", "15:30", "19:00"], "pauza": false, "med": 35, "urm": "5", "urm_data": "2026-12-07", "coada": 6}, {"id": "yt:haipegermana", "nume": "YouTube Hai pe Germana", "sloturi": ["18:00"], "pauza": false, "med": null, "urm": "4", "urm_data": "2026-12-07", "coada": 0}], "grupuri": [{"id": "povestitor", "conturi": ["tt:binecaestiaici", "ig:mituri-povestite", "fb:invat-si-povestesc"], "pe_zi": 3, "ordine": "Zodii + Mituri: TikTok, Instagram, Facebook, toate la aceeași oră: 09:30 mit, 14:30 zodii, 18:30 mit (Viorel, 6 dec. 2026 seara). Se fac seara, se programează dimineața."}, {"id": "steroizi", "conturi": ["yt:neaturbo", "tt:mosulpesteroizi", "ig:mosulpesteroizi", "fb:mosul-pe-steroizi"], "pe_zi": 1, "ordine": "Turbo + Tanța: 1 clip pe zi, miercuri pauză. YouTube 13:00 → TikTok 14:00 → Instagram 14:30 → Facebook 15:00. Luni+marți istorie, joi+vineri scandalul/bârfa săptămânii, weekend „cum a apărut X” (Viorel, 6 dec. 2026 seara)."}, {"id": "gkd", "conturi": ["yt:gkd"], "pe_zi": 3, "ordine": ""}, {"id": "muzica", "conturi": ["yt:vyember"], "pe_zi": 3, "ordine": ""}, {"id": "istorie", "conturi": ["yt:mosul-povestitor"], "pe_zi": 1, "ordine": "YouTube Moșul Povestitor: povești istorice cu poze reale + grafice din cod, vocea Charon (Viorel, 6 dec. 2026: „de când am postat mituri n-am mai crescut”)"}, {"id": "germana", "conturi": ["yt:haipegermana"], "pe_zi": 1, "ordine": "2 lecții lungi pe săptămână: miercuri și sâmbătă 18:00, cursul continuă spre B1 (Viorel, 6 dec. 2026)"}], "serii": [{"id": "mituri", "nume": "Mituri grecești povestite", "grup": "povestitor", "status": "normal", "scor": 0.93, "n": 26, "pe_cont": {"tt:binecaestiaici": 1.11, "ig:mituri-povestite": 0.92, "yt:mosul-povestitor": 0.66, "fb:invat-si-povestesc": 1.0, "fb:mosul-pe-steroizi": 0.98}}, {"id": "zodii", "nume": "Zodiile care vorbesc între ele", "grup": "povestitor", "status": "normal", "scor": 1.04, "n": 16, "pe_cont": {"tt:binecaestiaici": 1.11, "fb:invat-si-povestesc": 1.0, "ig:mituri-povestite": 1.18, "yt:mosul-povestitor": 0.89}}, {"id": "bac-mate", "nume": "Bac la mate cu Turbo, Tanța și Mucea", "grup": "steroizi", "status": "normal", "scor": 1.05, "n": 16, "pe_cont": {"yt:neaturbo": 0.85, "tt:mosulpesteroizi": 1.11, "fb:mosul-pe-steroizi": 0.96, "ig:mosulpesteroizi": 1.27}}, {"id": "documentar-turbo", "nume": "Episod lung orizontal cu Turbo", "grup": "steroizi", "status": "nou", "scor": 0.24, "n": 2, "pe_cont": {"yt:neaturbo": 0.24}}, {"id": "x-vs-y", "nume": "X vs Y cu omuleți", "grup": "gkd", "status": "rar", "scor": 0.76, "n": 9, "pe_cont": {"yt:gkd": 0.87, "tt:mosulpesteroizi": 0.66}}, {"id": "harti", "nume": "Hărți 3D / Why is X so big / Things you didn't know", "grup": "gkd", "status": "normal", "scor": 1.23, "n": 4, "pe_cont": {"yt:gkd": 1.23}}, {"id": "evolutie", "nume": "Evolution of…", "grup": "gkd", "status": "rar", "scor": 0.76, "n": 3, "pe_cont": {"yt:gkd": 0.76}}, {"id": "muzica-balade", "nume": "Vyember: balade de dor și viață", "grup": "muzica", "status": "rar", "scor": 0.74, "n": 7, "pe_cont": {"yt:vyember": 0.74}}, {"id": "muzica-ritm", "nume": "Vyember: piese cu ritm", "grup": "muzica", "status": "normal", "scor": 1.14, "n": 8, "pe_cont": {"yt:vyember": 1.14}}, {"id": "animale", "nume": "Micro-drame cu animale care joacă viața oamenilor", "grup": "steroizi", "status": "nou", "scor": 0.84, "n": 1, "pe_cont": {"yt:neaturbo": 0.84}}, {"id": "istorie", "nume": "Povești istorice cu poze reale", "grup": "istorie", "status": "nou", "scor": null, "n": 0, "pe_cont": {}}, {"id": "istorie-turbo", "nume": "Istorie cu Turbo: Tanța pune o întrebare", "grup": "steroizi", "status": "nou", "scor": null, "n": 0, "pe_cont": {}}, {"id": "barfa-saptamanii", "nume": "Scandalul sau bârfa săptămânii cu Turbo și Tanța", "grup": "steroizi", "status": "nou", "scor": null, "n": 0, "pe_cont": {}}, {"id": "cum-a-aparut", "nume": "Turbo și Tanța, educativ de weekend: „cum a apărut X”", "grup": "steroizi", "status": "nou", "scor": null, "n": 0, "pe_cont": {}}, {"id": "turbo-tanta", "nume": "(vechi) Turbo și Tanța — păstrată doar ca să recunoască clipurile vechi din coadă", "grup": "steroizi", "status": "prioritar", "scor": 2.19, "n": 24, "pe_cont": {"tt:mosulpesteroizi": 0.84, "ig:mosulpesteroizi": 0.98, "fb:mosul-pe-steroizi": 1.02, "yt:neaturbo": 5.92}}, {"id": "lectii-germana", "nume": "Lecție lungă de germană", "grup": "germana", "status": "nou", "scor": null, "n": 0, "pe_cont": {}}]};
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+$('#gen').textContent='actualizată '+D.generat+' · scor din '+D.scor_data;
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button,.pag').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.p).classList.add('on');location.hash=b.dataset.p});
+if(location.hash){const b=document.querySelector(`#nav [data-p="${location.hash.slice(1)}"]`);b&&b.click()}
+
+const C=D.coada,P=D.post;
+const totalUrm=D.conturi.reduce((a,c)=>a+(+c.urm||0),0);
+$('#cifre').innerHTML=[
+ ['v',C.publicat,'clipuri publicate (cu dovadă)'],['',C.programat,'în rezervor (programate)'],
+ ['r',C.fara_link,'programate fără link de dovadă'],['r',P.sarite+' / '+(P.sarite+P.ok),'postări automate sărite'],
+ ['g',D.conturi.length,'țevi (conturi)'],['',totalUrm,'urmăritori știuți (conturile măsurate)']
+].map(([c,n,t])=>`<div class="cifra ${c}"><b>${n}</b>${t}</div>`).join('');
+
+// ---------- SCURGERI
+const S=[
+ {id:'mac',g:3,unde:'robinete',t:'Postări pierdute când Mac-ul doarme',n:`${P.sarite} din ${P.sarite+P.ok} postări automate au fost sărite („ora a trecut”); ${P.mac} sigur cu Mac-ul închis.`,f:'Mac-ul trezit automat înainte de fiecare oră de postare (pmset repeat wake) sau lăsat pe încărcător cu capacul deschis. Fără asta, cea mai mare gaură din instalație.'},
+ {id:'api',g:3,unde:'țevi',t:'GKD (YouTube) și Instagram @mituri.povestite nu sunt pe robinetul automat',n:'Jurnalul spune „nu e conectat (rulează conecteaza.py)”. Se postează din Chrome, de mână, de rulările de producție.',f:'O singură dată: Viorel rulează conecteaza.py și aprobă în browser. După asta merg singure ca Facebook.'},
+ {id:'chrome',g:2,unde:'pompă',t:'Un singur Chrome pentru toată fabrica',n:'La 7:00 se ciocnesc Clay Nations și verificarea de dimineață; CHROME.lock face coadă, deci una din ele întârzie.',f:'Decalarea Clay Nations la 7:40 (doar cu OK-ul lui Viorel) sau al doilea profil Chrome pentru Clay Nations.'},
+ {id:'dovada',g:2,unde:'rezervor',t:'Clipuri „programate” fără link de dovadă',n:`${C.fara_link} din ${C.programat} rânduri programate nu au link. Nu știm sigur că ies.`,f:'Verificarea de la 7:00 și 19:00 completează linkul din Studio/TikTok; ce nu are link după ora de postare devine „de verificat”.'},
+ {id:'seara',g:2,unde:'robinete',t:'Orele de seară curg în gol pe unele țevi',n:'Clay Nations: Shorts seara 0–9 vizualizări, la prânz ~1.200. Același tipar posibil și pe alte conturi.',f:'Mutăm clipurile slabe la 12:00–15:00; seara rămâne doar unde scorul arată că merge.'},
+ {id:'subtiri',g:2,unde:'grădină',t:'Prea multe țevi subțiri',n:'Vyember: mediana 35; Facebook: ~210; Moșul Povestitor: 270. Munca e aceeași, apa ajunge puțină.',f:'Rărim acolo unde scorul e sub 0,8 și punem apa pe țevile groase (Instagram mituri 2.451, GKD 1.074, TikTok ~950).'},
+ {id:'status',g:1,unde:'manometru',t:'Statusuri care nu se potrivesc',n:'Ex. IG 09:30 de azi: jurnalul postării zice „sărit”, coada zice „publicat”.',f:'Manometrul (inventarul de la 9:15) compară jurnalul cu coada și marchează diferențele.'},
+ {id:'ploaie',g:1,unde:'ploaie',t:'Comentariile se adună 5 zile',n:'Răspunsuri doar miercuri și vineri dimineața. Primele ore după postare sunt cele care contează la algoritm.',f:'Un răspuns scurt în prima oră la clipurile noi (dacă Viorel vrea), restul rămâne mi/vi.'},
+ {id:'gkd',g:1,unde:'manometru',t:'Statistici GKD citite uneori pe jumătate',n:'Studio nu încarcă tabelul la timp; scorul pe x-vs-y/hărți/evoluție poate fi vechi.',f:'Reîncercare automată la 9:45 dacă lipsesc cifre.'},
+ {id:'luni',g:1,unde:'pompă',t:'Clipuri plănuite și nefăcute',n:'Clipul Turbo „istorie” de luni n-a fost produs la timp.',f:'Producția de seară verifică planul pe 2 zile, nu pe 1.'},
+];
+const culg=g=>g==3?'':g==2?'g':'v', numg=g=>g==3?'mare':g==2?'medie':'mică';
+let fsel='toate';
+function randS(){$('#fs').innerHTML=['toate','izvor','pompă','rezervor','țevi','robinete','grădină','ploaie','manometru'].map(x=>`<button class="${x==fsel?'on':''}" data-f="${x}">${x}</button>`).join('');
+ $('#fs').querySelectorAll('button').forEach(b=>b.onclick=()=>{fsel=b.dataset.f;randS()});
+ $('#ls').innerHTML=S.filter(s=>fsel=='toate'||s.unde==fsel).sort((a,b)=>b.g-a.g).map(s=>`<div class="card ${culg(s.g)}" id="s-${s.id}"><h3>${esc(s.t)} <span class="tag">${s.unde}</span> <span class="tag">pierdere ${numg(s.g)}</span></h3><p>${esc(s.n)}</p><p class="m">Peticul: ${esc(s.f)}</p></div>`).join('')||'<p class="m">Nicio scurgere aici.</p>'}
+randS();
+
+// ---------- PRĂBUȘIRI
+const PR=[
+ {t:'Mac-ul oprit sau adormit',pr:5,pg:5,c:'Toate sarcinile programate și postarea la 5 min se opresc. Nimic nu se recuperează singur; postările ratate rămân sărite.',a:'Recuperare: scor.py recupereaza + repostare manuală. Prevenție: trezire automată.'},
+ {t:'Deconectare din Chrome / CAPTCHA',pr:3,pg:4,c:'Contul afectat trece pe „de-urcat”, primești notificare pe telefon. Celelalte conturi merg mai departe.',a:'Doar Viorel se poate reconecta (Elvis nu introduce parole).'},
+ {t:'Tokenul Meta expiră',pr:3,pg:4,c:'Facebook nu mai postează automat; jurnalul arată EROARE.',a:'Reînnoire token din conecteaza.py; inventarul de la 9:15 trebuie să semnaleze 2 erori la rând.'},
+ {t:'ElevenLabs se termină pe 8 dec.',pr:5,pg:2,c:'Vocea lui Turbo trece pe rețeta Gemini (Riko). Sună altfel — risc mic de scădere pe seria prioritară.',a:'Pregătit în GHID; verificare la primul clip după 8 dec.'},
+ {t:'Limita de imagini Gemini',pr:3,pg:2,c:'Scenele care cer poze noi se fac din cod; calitate ceva mai slabă.',a:'Pozele se generează seara, cu rezervă pentru 2 zile.'},
+ {t:'Limita de utilizare Claude la jumătatea unei rulări',pr:2,pg:3,c:'Rularea se oprește la mijloc; poate lăsa Chrome blocat (CHROME.lock rămas).',a:'Din 7 dec. Max 5x; lock-ul vechi de peste 2 ore se șterge singur.'},
+ {t:'TikTok / YouTube Studio își schimbă pagina',pr:3,pg:3,c:'Click-urile automate nu mai găsesc butoanele; programarea pe acel cont cade.',a:'JURNAL.md ține trucurile; rularea anunță „de-urcat” în loc să ghicească.'},
+ {t:'Un cont primește avertisment/strike',pr:1,pg:5,c:'Țeava se închide de tot. Mai ales la conținut cu personaje reale sau muzică.',a:'Etichetarea AI corectă la fiecare urcare, fără muzică cu drepturi.'},
+ {t:'Bugetul / creditele',pr:2,pg:2,c:'Flow și ElevenLabs costă; restul e gratis (cod + Gemini web).',a:'Flow doar pentru seria animale, max 3/săpt.'},
+];
+$('#lp').innerHTML=PR.sort((a,b)=>b.pr*b.pg-a.pr*a.pg).map(p=>{const r=p.pr*p.pg;return `<div class="card ${r>=15?'':r>=8?'g':'v'}"><h3>${esc(p.t)} <span class="tag">risc ${r}/25</span></h3><p>${esc(p.c)}</p><p class="m">${esc(p.a)}</p><div class="bara"><i style="width:${r*4}%;background:${r>=15?'var(--rau)':r>=8?'var(--galben)':'var(--verde)'}"></i></div></div>`}).join('');
+
+// ---------- ZIUA
+const Z=[['la 5 min','posteaza.py — robinetul automat (Facebook prin API; YouTube GKD și Instagram încă nu)'],
+ ['07:00','Verificare + postare (fabrica-dimineata) → anunț pe telefon'],['07:00','Clay Nations — campionatul de lut (se ciocnește cu verificarea pe Chrome)'],
+ ['08:00','Credite — cât a mai rămas din abonamente'],['09:15','Inventar — manometrul: coada, scorurile, SCOR.md'],
+ ['09:30','Producție + robinet: mit (TikTok, Instagram, Facebook)'],['09:45','Statistici zilnice — ploaia: vizualizări și urmăritori'],
+ ['13:00','Turbo + Tanța → YouTube'],['14:00','Turbo → TikTok'],['14:30','Producție + robinet: zodii · Turbo → Instagram'],['15:00','Turbo → Facebook'],
+ ['17:00','Moșul Povestitor (istorie) → YouTube'],['18:30','Producție + robinet: mit'],
+ ['19:00','Verificare de seară + clipurile de mâine (fabrica-seara) → anunț pe telefon'],['21:30','Producția termină ce a rămas'],
+ ['mi, vi','Răspunsuri la comentarii (Zodii + Mituri), dimineața'],['miercuri','Turbo + Tanța: pauză']];
+$('#lz').innerHTML=Z.map(([o,t])=>`<b>${o}</b><span>${esc(t)}</span>`).join('');
+
+// ---------- ȚEVI
+const grupDe=id=>(D.grupuri.find(g=>g.conturi.includes(id))||{}).id||'—';
+let fc='toate';const maxMed=Math.max(...D.conturi.map(c=>c.med||0));
+function randC(){const plat=['toate','yt','tt','ig','fb'];$('#fc').innerHTML=plat.map(x=>`<button class="${x==fc?'on':''}" data-f="${x}">${x}</button>`).join('');
+ $('#fc').querySelectorAll('button').forEach(b=>b.onclick=()=>{fc=b.dataset.f;randC()});
+ $('#tc').innerHTML='<tr><th>Cont</th><th>Familie</th><th>Ore</th><th>Mediana</th><th>Urmăritori</th><th>În coadă</th></tr>'+D.conturi.filter(c=>fc=='toate'||c.id.startsWith(fc+':')).sort((a,b)=>(b.med||0)-(a.med||0)).map(c=>`<tr><td>${esc(c.nume)}<br><small class="m">${c.id}</small></td><td>${grupDe(c.id)}</td><td>${(c.sloturi||[]).join(', ')||'—'}</td><td>${c.med??'—'}${c.med?`<div class="bara"><i style="width:${c.med/maxMed*100}%"></i></div>`:''}</td><td>${c.urm||'—'} <small class="m">${c.urm_data||''}</small></td><td>${c.coada}</td></tr>`).join('')}
+randC();
+
+// ---------- SURSE
+$('#tsr').innerHTML='<tr><th>Serie</th><th>Familie</th><th>Status</th><th>Scor</th><th>Clipuri</th><th>Pe conturi</th></tr>'+D.serii.sort((a,b)=>(b.scor||0)-(a.scor||0)).map(s=>`<tr><td>${esc(s.nume)}<br><small class="m">${s.id}</small></td><td>${s.grup}</td><td><span class="tag ${s.status}">${s.status||'—'}</span></td><td>${s.scor??'—'}</td><td>${s.n}</td><td><small>${Object.entries(s.pe_cont).map(([k,v])=>k+' '+v).join(' · ')}</small></td></tr>`).join('');
+
+// ---------- REGULI
+$('#lr').innerHTML=[
+ ['Cum citești harta','Izvorul = ideile (seriile). Pompa = producția de seară. Rezervorul = coada de clipuri gata. Țevile = conturile. Robinetele = orele de postare. Grădina = publicul. Ploaia = comentariile și cifrele care se întorc. Manometrul = analiza care decide ce izvor curge mai tare.'],
+ ['Manometrul (scorul)','Scor = vizualizări la ~2 zile ÷ mediana contului. ≥1,5 prioritar (de 2× mai des) · 0,8–1,5 normal · 0,4–0,8 rar · sub 0,4 după 4+ clipuri: pauză, cu un clip de probă după 14 zile.'],
+ ['Ce nu face niciodată instalația singură','Nu introduce parole, nu face conturi noi, nu șterge clipuri publicate, nu cheltuie credite (în afară de animale în Flow), nu schimbă programul fără Viorel, nu atinge conturile personale/foto/magazin.'],
+ ['Fișierele','coada.csv (rezervorul) · serii.json (izvoarele și țevile) · SCOR.md (manometrul) · urmaritori.csv (grădina) · postare/ (robinetul automat) · GHID.md și JURNAL.md (manualul).'],
+].map(([t,p])=>`<div class="card v"><h3>${t}</h3><p>${esc(p)}</p></div>`).join('');
+
+// ---------- HARTA SVG
+const N=[
+ {id:'izvor',x:20,y:150,t:'⛰ Izvor',s:'idei · '+D.serii.length+' serii',i:`<b>Izvorul</b> — ideile. ${D.serii.length} serii, ${D.serii.filter(s=>s.status=='prioritar').length} prioritare, ${D.serii.filter(s=>s.status=='rar').length} pe „rar”, ${D.serii.filter(s=>s.status=='nou').length} încă noi. Manometrul decide care curge mai tare.`},
+ {id:'pompa',x:165,y:150,t:'⚙ Pompă',s:'producție 19:00',i:'<b>Pompa</b> — producția: voci, poze, montaj din cod. Seara la 19:00 se fac clipurile de mâine; 9:30/14:30/18:30/21:30 termină și postează ce lipsește. Merge cu un singur Chrome.'},
+ {id:'rezervor',x:310,y:150,t:'🛢 Rezervor',s:C.programat+' programate',i:`<b>Rezervorul</b> — coada.csv: ${C.total} rânduri, ${C.publicat} publicate, ${C.programat} programate (${C.fara_link} fără dovadă), ${C.de_publicat} de publicat.`},
+ {id:'tevi',x:455,y:150,t:'🔧 Țevi',s:D.conturi.length+' conturi',i:`<b>Țevile</b> — ${D.conturi.length} conturi în ${D.grupuri.length} familii (${D.grupuri.map(g=>g.id).join(', ')}). Cele mai groase: Instagram mituri, GKD, TikTok.`},
+ {id:'robinete',x:600,y:150,t:'🚰 Robinete',s:'orele de postare',i:`<b>Robinetele</b> — orele. Automat la 5 min doar Facebook (API); restul din Chrome. ${P.sarite} postări automate sărite pentru că Mac-ul dormea sau ora trecuse.`},
+ {id:'gradina',x:745,y:150,t:'🌱 Grădină',s:'publicul',i:`<b>Grădina</b> — publicul: ${totalUrm} urmăritori știuți pe conturile măsurate. TikTok Creator Rewards cere 10.000 urmăritori + 100.000 vizualizări/30 zile.`},
+ {id:'ploaie',x:745,y:330,t:'🌧 Ploaie',s:'comentarii, cifre',i:'<b>Ploaia</b> — ce se întoarce: vizualizări (9:45), urmăritori, comentarii (răspuns mi/vi). Fără ploaie, manometrul e orb.'},
+ {id:'manometru',x:385,y:330,t:'⏲ Manometru',s:'scor 9:15',i:`<b>Manometrul</b> — SCOR.md (${D.scor_data}): scor pe serie și cont, decide prioritar / normal / rar / pauză și trimite presiunea înapoi la izvor.`},
+];
+const W=130,H=64,cx=n=>n.x+W/2,cy=n=>n.y+H/2,n=id=>N.find(a=>a.id==id);
+const leg=[['izvor','pompa'],['pompa','rezervor'],['rezervor','tevi'],['tevi','robinete'],['robinete','gradina']];
+let g='';
+const drum=(a,b)=>`M${a.x+W},${cy(a)} L${b.x},${cy(b)}`;
+leg.forEach(([a,b])=>{const d=drum(n(a),n(b));g+=`<path class="teava" d="${d}"/><path class="curge ${b=='gradina'?'slab':''}" d="${d}"/>`});
+const ret=[`M${cx(n('gradina'))},${n('gradina').y+H} L${cx(n('ploaie'))},${n('ploaie').y}`,`M${n('ploaie').x},${cy(n('ploaie'))} L${n('manometru').x+W},${cy(n('manometru'))}`,`M${n('manometru').x},${cy(n('manometru'))} L${cx(n('izvor'))},${cy(n('manometru'))} L${cx(n('izvor'))},${n('izvor').y+H}`];
+ret.forEach(d=>g+=`<path class="teava" d="${d}" style="stroke:#1c3a2c"/><path class="curge" d="${d}" style="stroke:var(--verde)"/>`);
+g+=`<text x="${cx(n('izvor'))+8}" y="${cy(n('manometru'))-8}" fill="#7f97ad" font-size="10">presiunea înapoi (ce merge → mai des)</text>`;
+g+=`<text x="20" y="40" fill="#7f97ad" font-size="11">apă = muncă/clipuri · verde = cifrele care se întorc · picături roșii = scurgeri (apasă)</text>`;
+N.forEach(a=>g+=`<g class="nod" data-id="${a.id}"><rect x="${a.x}" y="${a.y}" width="${W}" height="${H}" rx="9"/><text x="${cx(a)}" y="${a.y+27}">${a.t}</text><text class="s" x="${cx(a)}" y="${a.y+46}">${esc(a.s)}</text></g>`);
+// picături = scurgeri, puse pe bazinul lor
+const poz={'robinete':[cx(n('robinete'))-30,n('robinete').y+H+6],'țevi':[cx(n('tevi')),n('tevi').y+H+6],'pompă':[cx(n('pompa')),n('pompa').y+H+6],'rezervor':[cx(n('rezervor')),n('rezervor').y+H+6],'grădină':[cx(n('gradina')),n('gradina').y-16],'manometru':[cx(n('manometru')),n('manometru').y+H+6],'ploaie':[cx(n('ploaie'))+40,n('ploaie').y+H+6]};
+const cnt={};
+S.forEach((s,i)=>{const p=poz[s.unde];if(!p)return;const k=cnt[s.unde]=(cnt[s.unde]||0)+1;const x=p[0]+(k-1)*18-(s.unde=='robinete'?0:9*(S.filter(z=>z.unde==s.unde).length-1)),y=p[1];
+ g+=`<g class="scg" data-s="${s.id}" style="cursor:pointer"><circle class="fisura" cx="${x}" cy="${y}" r="${3+s.g}"/><path class="picatura" style="animation-delay:${i*.27}s" d="M${x},${y+6} q4,7 0,10 q-4,-3 0,-10z"/></g>`});
+$('#svg').innerHTML=g;
+$('#svg').querySelectorAll('.nod').forEach(e=>e.onclick=()=>{$('#svg').querySelectorAll('.nod').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');const a=n(e.dataset.id);const sc=S.filter(s=>s.unde==({pompa:'pompă',tevi:'țevi',gradina:'grădină'}[a.id]||a.id));$('#info').innerHTML=a.i+(sc.length?`<p class="m" style="margin:6px 0 0">Scurgeri aici: ${sc.map(s=>`<a href="#" data-s="${s.id}" style="color:var(--rau)">${esc(s.t)}</a>`).join(' · ')}</p>`:'');bind()});
+function bind(){document.querySelectorAll('[data-s]').forEach(e=>e.onclick=ev=>{ev.preventDefault();const s=S.find(z=>z.id==e.dataset.s);$('#info').innerHTML=`<b style="color:var(--rau)">Scurgere: ${esc(s.t)}</b> <span class="tag">pierdere ${numg(s.g)}</span><p style="margin:4px 0">${esc(s.n)}</p><p class="m" style="margin:0">Peticul: ${esc(s.f)}</p>`})}
+bind();
+</script></body></html>
