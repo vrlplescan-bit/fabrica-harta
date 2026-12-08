@@ -1,6 +1,6 @@
 {
   "versiune": 1,
-  "actualizat": "2026-12-08T00:17",
+  "actualizat": "2026-12-08T10:30",
   "camere": {
     "tiktok": {
       "temperatura": 29,
@@ -14,35 +14,35 @@
       "sursa": "fabrica/coada.csv + fabrica/serii.json"
     },
     "youtube": {
-      "temperatura": 27,
-      "livrate": 17,
+      "temperatura": 25,
+      "livrate": 16,
       "tinta": 63,
       "fara_dovada": 8,
       "conturi": 5,
       "fereastra_zile": 7,
-      "explicatie": "17 clipuri livrate în ultimele 7 zile din 63 planificate",
+      "explicatie": "16 clipuri livrate în ultimele 7 zile din 63 planificate",
       "incredere": "verificat",
       "sursa": "fabrica/coada.csv + fabrica/serii.json"
     },
     "instagram": {
-      "temperatura": 57,
-      "livrate": 16,
+      "temperatura": 54,
+      "livrate": 15,
       "tinta": 28,
       "fara_dovada": 0,
       "conturi": 2,
       "fereastra_zile": 7,
-      "explicatie": "16 clipuri livrate în ultimele 7 zile din 28 planificate",
+      "explicatie": "15 clipuri livrate în ultimele 7 zile din 28 planificate",
       "incredere": "verificat",
       "sursa": "fabrica/coada.csv + fabrica/serii.json"
     },
     "facebook": {
-      "temperatura": 4,
-      "livrate": 1,
+      "temperatura": 7,
+      "livrate": 2,
       "tinta": 28,
       "fara_dovada": 16,
       "conturi": 2,
       "fereastra_zile": 7,
-      "explicatie": "1 clipuri livrate în ultimele 7 zile din 28 planificate",
+      "explicatie": "2 clipuri livrate în ultimele 7 zile din 28 planificate",
       "incredere": "verificat",
       "sursa": "fabrica/coada.csv + fabrica/serii.json"
     }
@@ -55,9 +55,9 @@
         "nume": "Învăț și povestesc",
         "urmaritori": 34,
         "urmaritori_data": "2026-12-08",
-        "clipuri_masurate": 43,
-        "viz_total": 10555,
-        "viz_mediana": 216,
+        "clipuri_masurate": 46,
+        "viz_total": 10767,
+        "viz_mediana": 212,
         "mediana_2z": 207,
         "apreciere_la_100": 0.6,
         "cel_mai_bun": {
@@ -70,19 +70,19 @@
           "scor": 1.27
         },
         "serie_slaba": null,
-        "postate_7z": 1,
-        "urmeaza_7z": 3
+        "postate_7z": 2,
+        "urmeaza_7z": 2
       },
       {
         "platforma": "facebook",
         "nume": "Moșul pe Steroizi",
         "urmaritori": 21,
         "urmaritori_data": "2026-12-08",
-        "clipuri_masurate": 8,
-        "viz_total": 5198,
-        "viz_mediana": 233,
-        "mediana_2z": 233,
-        "apreciere_la_100": 0.1,
+        "clipuri_masurate": 11,
+        "viz_total": 5651,
+        "viz_mediana": 220,
+        "mediana_2z": 229,
+        "apreciere_la_100": 0.2,
         "cel_mai_bun": {
           "titlu": "Cel mai mare jaf de aur al Romei (Decebal)",
           "viz": 2718,
@@ -90,24 +90,21 @@
         },
         "serie_buna": {
           "nume": "Turbo și Tanța",
-          "scor": 1.06
+          "scor": 1.08
         },
-        "serie_slaba": {
-          "nume": "Bac la mate",
-          "scor": 0.89
-        },
+        "serie_slaba": null,
         "postate_7z": 0,
         "urmeaza_7z": 0
       },
       {
         "platforma": "instagram",
         "nume": "Mituri povestite",
-        "urmaritori": 165,
+        "urmaritori": 166,
         "urmaritori_data": "2026-12-08",
-        "clipuri_masurate": 18,
-        "viz_total": 50792,
-        "viz_mediana": 1989,
-        "mediana_2z": 2490,
+        "clipuri_masurate": 21,
+        "viz_total": 56651,
+        "viz_mediana": 1960,
+        "mediana_2z": 2413,
         "apreciere_la_100": 0.4,
         "cel_mai_bun": {
           "titlu": "12 zodii, o masă la terasă",
@@ -116,10 +113,10 @@
         },
         "serie_buna": {
           "nume": "zodii",
-          "scor": 1.16
+          "scor": 1.2
         },
         "serie_slaba": null,
-        "postate_7z": 9,
+        "postate_7z": 8,
         "urmeaza_7z": 3
       },
       {
@@ -128,7 +125,7 @@
         "urmaritori": 62,
         "urmaritori_data": "2026-12-08",
         "clipuri_masurate": 15,
-        "viz_total": 14403,
+        "viz_total": 14407,
         "viz_mediana": 1156,
         "mediana_2z": 1205,
         "apreciere_la_100": 0.5,
@@ -150,9 +147,9 @@
         "nume": "Povestitor",
         "urmaritori": 215,
         "urmaritori_data": "2026-11-29",
-        "clipuri_masurate": 63,
-        "viz_total": 86511,
-        "viz_mediana": 755,
+        "clipuri_masurate": 64,
+        "viz_total": 86927,
+        "viz_mediana": 753,
         "mediana_2z": 938,
         "apreciere_la_100": 6.0,
         "cel_mai_bun": {
@@ -169,7 +166,7 @@
           "scor": 0.84
         },
         "postate_7z": 5,
-        "urmeaza_7z": 3
+        "urmeaza_7z": 2
       },
       {
         "platforma": "tiktok",
@@ -179,7 +176,7 @@
         "clipuri_masurate": 31,
         "viz_total": 76768,
         "viz_mediana": 857,
-        "mediana_2z": 924,
+        "mediana_2z": 917,
         "apreciere_la_100": 3.5,
         "cel_mai_bun": {
           "titlu": "Tanța zice că Pământul are 2026 de ani",
@@ -188,7 +185,7 @@
         },
         "serie_buna": {
           "nume": "Bac la mate",
-          "scor": 1.13
+          "scor": 1.14
         },
         "serie_slaba": {
           "nume": "X vs Y",
@@ -202,39 +199,46 @@
         "nume": "GKD",
         "urmaritori": 38,
         "urmaritori_data": "2026-12-08",
-        "clipuri_masurate": 28,
-        "viz_total": 20977,
-        "viz_mediana": 834,
-        "mediana_2z": 987,
-        "apreciere_la_100": 0.0,
+        "clipuri_masurate": 30,
+        "viz_total": 23097,
+        "viz_mediana": 920,
+        "mediana_2z": 1111,
+        "apreciere_la_100": 0.9,
         "cel_mai_bun": {
           "titlu": "Rush vs Patience",
           "viz": 1778,
           "serie": "X vs Y"
         },
         "serie_buna": {
-          "nume": "hărți",
-          "scor": 1.29
+          "nume": "X vs Y",
+          "scor": 1.1
         },
         "serie_slaba": {
-          "nume": "X vs Y",
-          "scor": 0.76
+          "nume": "hărți",
+          "scor": 0.65
         },
         "postate_7z": 8,
-        "urmeaza_7z": 3
+        "urmeaza_7z": 2
       },
       {
         "platforma": "youtube",
         "nume": "Hai pe Germana",
         "urmaritori": 4,
         "urmaritori_data": "2026-12-08",
-        "clipuri_masurate": 0,
-        "viz_total": 0,
-        "viz_mediana": 0,
-        "mediana_2z": null,
-        "apreciere_la_100": null,
-        "cel_mai_bun": null,
-        "serie_buna": null,
+        "clipuri_masurate": 1,
+        "viz_total": 32,
+        "viz_mediana": 32,
+        "mediana_2z": 30,
+        "apreciere_la_100": 6.2,
+        "cel_mai_bun": {
+          "titlu": "Germana de la zero #1 – Primele cuvinte (A1) | Curs de germană pentru ",
+          "viz": 32,
+          "serie": "lectii-germana"
+        },
+        "serie_buna": {
+          "nume": "lectii-germana",
+          "scor": 1.0
+        },
         "serie_slaba": null,
         "postate_7z": 0,
         "urmeaza_7z": 0
@@ -244,25 +248,25 @@
         "nume": "Moșul Povestitor",
         "urmaritori": 449,
         "urmaritori_data": "2026-12-08",
-        "clipuri_masurate": 64,
-        "viz_total": 62952,
-        "viz_mediana": 408,
-        "mediana_2z": 270,
-        "apreciere_la_100": 0.3,
+        "clipuri_masurate": 65,
+        "viz_total": 63511,
+        "viz_mediana": 379,
+        "mediana_2z": 435,
+        "apreciere_la_100": 0.4,
         "cel_mai_bun": {
           "titlu": "PAPA L-A LOVIT pe Michelangelo cu bastonul 🦯 #shorts",
           "viz": 16495,
           "serie": "altele"
         },
         "serie_buna": {
-          "nume": "zodii",
-          "scor": 0.89
+          "nume": "istorie",
+          "scor": 4.53
         },
         "serie_slaba": {
           "nume": "mituri",
-          "scor": 0.66
+          "scor": 0.41
         },
-        "postate_7z": 4,
+        "postate_7z": 3,
         "urmeaza_7z": 1
       },
       {
@@ -270,19 +274,19 @@
         "nume": "Nea Turbo",
         "urmaritori": 110,
         "urmaritori_data": "2026-12-08",
-        "clipuri_masurate": 28,
-        "viz_total": 15212,
-        "viz_mediana": 234,
+        "clipuri_masurate": 29,
+        "viz_total": 15374,
+        "viz_mediana": 223,
         "mediana_2z": 246,
-        "apreciere_la_100": 0.0,
+        "apreciere_la_100": 0.9,
         "cel_mai_bun": {
-          "titlu": "Tanța zice că te ia congestia dacă intri în apă după masă 😳 #shorts",
-          "viz": 1431,
+          "titlu": "Zidul Chinezesc din spațiu",
+          "viz": 1532,
           "serie": "Turbo și Tanța"
         },
         "serie_buna": {
           "nume": "Turbo și Tanța",
-          "scor": 4.96
+          "scor": 5.34
         },
         "serie_slaba": {
           "nume": "documentare cu Turbo",
@@ -296,33 +300,30 @@
         "nume": "Vyember",
         "urmaritori": 5,
         "urmaritori_data": "2026-12-08",
-        "clipuri_masurate": 15,
-        "viz_total": 964,
-        "viz_mediana": 35,
-        "mediana_2z": 35,
-        "apreciere_la_100": 0.9,
+        "clipuri_masurate": 17,
+        "viz_total": 1891,
+        "viz_mediana": 54,
+        "mediana_2z": 54,
+        "apreciere_la_100": 2.1,
         "cel_mai_bun": {
-          "titlu": "Unde-ați plecat, anii mei? 💔 Baladă despre anii ce trec",
-          "viz": 342,
-          "serie": "balade"
+          "titlu": "„La mulți ani, Românie, roșu, galben și albastru” 🇷🇴 #shorts #1decembr",
+          "viz": 772,
+          "serie": "muzică cu ritm"
         },
         "serie_buna": {
           "nume": "muzică cu ritm",
-          "scor": 1.14
+          "scor": 1.17
         },
-        "serie_slaba": {
-          "nume": "balade",
-          "scor": 0.74
-        },
+        "serie_slaba": null,
         "postate_7z": 0,
         "urmeaza_7z": 0
       }
     ],
     "platforme": {
       "tiktok": "Cel mai puternic cont: Povestitor (938 vizualizări pe clip obișnuit). Pe Povestitor, Turbo și Tanța e sub medie (×0.84). Pe Moșul pe Steroizi, X vs Y e sub medie (×0.67).",
-      "youtube": "Cel mai puternic cont: GKD (987 vizualizări pe clip obișnuit). Pe GKD merge cel mai bine hărți (×1.29). Pe GKD, X vs Y e sub medie (×0.76). Pe Moșul Povestitor, mituri e sub medie (×0.66).",
-      "instagram": "Cel mai puternic cont: Mituri povestite (2490 vizualizări pe clip obișnuit). Pe Moșul pe Steroizi merge cel mai bine Bac la mate (×1.27).",
-      "facebook": "Cel mai puternic cont: Moșul pe Steroizi (233 vizualizări pe clip obișnuit). Pe Învăț și povestesc merge cel mai bine Turbo și Tanța (×1.27). Pe Moșul pe Steroizi, Bac la mate e sub medie (×0.89)."
+      "youtube": "Cel mai puternic cont: GKD (1111 vizualizări pe clip obișnuit). Pe GKD, hărți e sub medie (×0.65). Pe Moșul Povestitor merge cel mai bine istorie (×4.53). Pe Moșul Povestitor, mituri e sub medie (×0.41).",
+      "instagram": "Cel mai puternic cont: Mituri povestite (2413 vizualizări pe clip obișnuit). Pe Mituri povestite merge cel mai bine zodii (×1.20). Pe Moșul pe Steroizi merge cel mai bine Bac la mate (×1.27).",
+      "facebook": "Cel mai puternic cont: Moșul pe Steroizi (229 vizualizări pe clip obișnuit). Pe Învăț și povestesc merge cel mai bine Turbo și Tanța (×1.27)."
     }
   }
 }
