@@ -10,5 +10,43 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Dacă pagina nu pornește (eroare, fișier negăsit, 3D refuzat de telefon), în loc de ecran gol arată ce s-a întâmplat.
+      (function () {
+        var erori = [];
+        function arata(eroare) {
+          if (eroare) erori.push(String(eroare));
+          setTimeout(function () {
+            var r = document.getElementById("root");
+            if (!r || r.childElementCount) return;
+            var cutie = document.createElement("div");
+            cutie.style.cssText = "display:grid;place-items:center;height:100%;padding:24px;box-sizing:border-box;font-family:Georgia,serif;color:#3f3a33;text-align:center";
+            var t = document.createElement("div");
+            var p = document.createElement("p");
+            p.style.cssText = "font-size:20px;font-style:italic;margin:0 0 12px";
+            p.textContent = "Pagina nu a pornit pe acest dispozitiv.";
+            var d = document.createElement("pre");
+            d.style.cssText = "white-space:pre-wrap;font:13px/1.4 ui-monospace,monospace;margin:0 0 16px;max-height:40vh;overflow:auto";
+            d.textContent = erori.length ? erori.slice(-4).join("\n") : "Nicio eroare raportată (pagina a rămas goală).";
+            var b = document.createElement("button");
+            b.textContent = "Reîncarcă";
+            b.style.cssText = "font:16px Georgia,serif;padding:10px 22px;border-radius:999px;border:1px solid #5f7352;background:#fbf7ef;color:#3f3a33";
+            b.onclick = function () { location.reload(); };
+            t.append(p, d, b);
+            cutie.append(t);
+            r.replaceChildren(cutie);
+          }, 300);
+        }
+        window.__arataEroare = arata;
+        addEventListener("error", function (e) {
+          var s = e.target && (e.target.src || e.target.href);
+          arata(e.message || (s ? "Fișier negăsit: " + String(s).split("/").pop() : "Eroare necunoscută"));
+        }, true);
+        addEventListener("unhandledrejection", function (e) {
+          arata((e.reason && e.reason.message) || e.reason);
+        });
+        setTimeout(function () { arata(); }, 12000);
+      })();
+    </script>
   </body>
 </html>
